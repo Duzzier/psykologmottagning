@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequently asked questions — Ivan Wahlund</title>
+<meta name="description" content="Frequently asked questions about booking, prices, confidentiality and how treatment works with Ivan Wahlund, licensed psychologist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream: #FFFFFF;
+  --cream-alt: #F3F5F6;
+  --ink: #16191B;
+  --ink-soft: #5B6469;
+  --olive: #1F5F6B;
+  --olive-deep: #174A54;
+  --gold: #1F5F6B;
+  --dark: #FFFFFF;
+  --dark-text: #16191B;
+  --line: #DEE3E5;
+  --max: 700px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --ease: cubic-bezier(.4,0,.2,1);
+  --transition-fast: 0.15s var(--ease);
+
+  --fs-2xs: 0.85rem;
+  --fs-xs: 0.92rem;
+  --fs-base: 1rem;
+  --fs-md: 1.1rem;
+  --fs-lg: 1.05rem;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+body{
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3{
+  font-family: 'EB Garamond', Garamond, Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 0.5em 0;
+  color: var(--ink);
+}
+
+a{ color: var(--olive-deep); }
+a:focus-visible, button:focus-visible{
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.wrap{ max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+.prose{ max-width: var(--max); }
+main .wrap.prose{ max-width: 1040px; }
+main .wrap.prose > *{ max-width: var(--max); }
+
+header.site{
+  background: var(--dark);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+header.site .wrap{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand{
+  font-family: 'EB Garamond', Garamond, Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--dark-text);
+  text-decoration: none;
+}
+nav.primary ul{
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  margin: 0; padding: 0;
+}
+nav.primary li{ position: relative; }
+nav.primary a{
+  color: var(--dark-text);
+  text-decoration: none;
+  font-size: var(--fs-xs);
+  opacity: 0.92;
+  transition: opacity var(--transition-fast);
+}
+nav.primary a:hover{ opacity: 1; text-decoration: underline; }
+nav.primary .dropdown-toggle{ display:inline-flex; align-items:center; gap:5px; cursor: pointer; }
+nav.primary .caret{ font-size: 0.65em; opacity: 0.75; }
+nav.primary .dropdown-menu{
+  list-style: none;
+  margin: 0; padding: 8px 0;
+  position: absolute;
+  top: 100%; left: 0;
+  margin-top: 10px;
+  min-width: 260px;
+  background: var(--dark);
+  border: 1px solid rgba(22,25,27,0.14);
+  box-shadow: 0 10px 28px rgba(22,25,27,0.10);
+  border-radius: var(--radius-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+  z-index: 40;
+}
+nav.primary li:hover > .dropdown-menu,
+nav.primary li:focus-within > .dropdown-menu{
+  opacity: 1; visibility: visible; transform: translateY(0);
+}
+nav.primary .dropdown-menu li{ position: static; }
+nav.primary .dropdown-menu a{
+  display: block;
+  padding: 9px 18px;
+  white-space: nowrap;
+  opacity: 0.82;
+  font-size: var(--fs-xs);
+}
+nav.primary .dropdown-menu a:hover{ opacity: 1; background: rgba(22,25,27,0.06); text-decoration: none; }
+.nav-toggle{ display:none; }
+.menu-btn{
+  display:none;
+  background:none; border:1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 8px 12px; font-size: var(--fs-xs); cursor:pointer; color: var(--dark-text);
+}
+@media (max-width: 720px){
+  header.site .wrap{ position: relative; flex-wrap: wrap; }
+  nav.primary{
+    display:none;
+    width: 100%;
+    background: var(--dark);
+    padding: 10px 0 4px;
+  }
+  nav.primary ul{ flex-direction: column; padding: 8px 0 0; gap: 16px; }
+  nav.primary .dropdown-menu{
+    position: static;
+    opacity: 1; visibility: visible; transform: none;
+    background: transparent;
+    border: none;
+    padding: 10px 0 0 16px;
+    margin-top: 10px;
+    min-width: 0;
+  }
+  nav.primary .dropdown-menu li + li{ margin-top: 10px; }
+  nav.primary .dropdown-menu a{ padding: 0; font-size: var(--fs-2xs); opacity: 0.75; }
+  .nav-toggle:checked ~ nav.primary{ display:block; }
+  .menu-btn{ display:inline-block; }
+}
+
+.page-hero{
+  background: var(--cream-alt);
+  padding: 56px 0 64px;
+}
+.page-hero .kicker{
+  color: var(--olive);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.page-hero h1{
+  color: var(--dark-text);
+  font-size: clamp(2.2rem, 5vw, 3.3rem);
+  line-height: 1.05;
+  margin-bottom: 0.4em;
+  max-width: 16ch;
+}
+.page-hero .lede{
+  color: var(--ink-soft);
+  font-size: var(--fs-md);
+  max-width: 46ch;
+}
+
+main{ padding: 64px 0 84px; }
+main h2{ font-size: 1.55rem; margin-top: 2em; }
+main h2:first-child{ margin-top: 0; }
+main p{ margin: 0 0 1em 0; }
+main ul.tecken{
+  margin: 0 0 1.2em 0;
+  padding: 0;
+  list-style: none;
+}
+main ul.tecken li{
+  padding: 10px 0 10px 20px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+main ul.tecken li::before{
+  content: "";
+  position: absolute;
+  left: 0; top: 19px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+main ul.links{
+  margin: 0; padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 32px;
+}
+main ul.links li{ padding: 8px 0; break-inside: avoid; }
+
+.btn{
+  display: inline-block;
+  background: var(--olive);
+  color: #fff;
+  text-decoration: none;
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  border: 1px solid var(--olive);
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.btn:hover{ background: var(--olive-deep); transform: translateY(-2px); }
+
+/* FAQ */
+.faq-category{ margin-top: 2.4em; }
+.faq-category:first-child{ margin-top: 0; }
+.faq-category h2{ font-size: 1.45rem; margin-bottom: 0.6em; }
+.faq-list{ max-width: 100%; }
+.faq-item{ border-bottom: 1px solid var(--line); }
+.faq-item summary{
+  cursor: pointer;
+  padding: 18px 0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: var(--fs-base);
+  font-weight: 500;
+  line-height: 1.45;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.faq-item summary::-webkit-details-marker{ display: none; }
+.faq-item summary::after{
+  content: "+";
+  font-size: 1.3rem;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+.faq-item[open] summary::after{ transform: rotate(45deg); }
+.faq-item p{ color: var(--ink-soft); padding: 0 0 18px 0; margin: 0; max-width: 62ch; }
+.cta{ margin-top: 2.4em; padding-top: 2em; border-top: 1px solid var(--line); }
+.cta p{ color: var(--ink-soft); margin-bottom: 18px; }
+
+footer{
+  background: var(--dark);
+  color: rgba(22,25,27,0.6);
+  padding: 40px 0 50px;
+  font-size: var(--fs-2xs);
+  border-top: 1px solid rgba(22,25,27,0.12);
+}
+footer .grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 30px; }
+footer h4{
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  color: var(--dark-text);
+  font-size: var(--fs-2xs);
+  margin: 0 0 10px 0;
+}
+footer p{ margin: 0 0 6px 0; }
+footer ul{ list-style:none; margin:0; padding:0; }
+footer li{ margin-bottom: 6px; }
+footer a{ color: rgba(22,25,27,0.6); }
+@media (max-width: 700px){ footer .grid{ grid-template-columns: 1fr; } }
+
+
+  /* Language placeholders */
+  header.site .wrap{ gap: 12px; }
+  .brand{ flex-shrink: 0; }
+  nav.primary{ margin-left: auto; }
+  nav.primary ul{ flex-wrap: wrap; justify-content: flex-end; }
+  .language-switch{ display: flex; gap: 6px; flex-shrink: 0; font-size: var(--fs-2xs); }
+  .language-switch a{ color: var(--ink-soft); text-decoration: none; }
+  .language-switch a:hover{ text-decoration: underline; }
+  .language-switch a[aria-current="page"]{ color: var(--ink); font-weight: 600; }
+  @media (max-width: 720px){
+    .menu-btn{ margin-left: auto; }
+    nav.primary ul{ justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Ivan Wahlund</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="menu-btn" aria-label="Open menu">Menu</label>
+    <nav class="primary" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#how-it-works">How it works</a></li>
+        <li><a href="cbt.html">What is CBT?</a></li>
+        <li><a href="index.html#areas">What I can help with</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav class="language-switch" aria-label="Language">
+      <a href="faq.html" lang="en" aria-label="English" aria-current="page">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../faq.html" lang="sv" hreflang="sv" aria-label="Svenska">SE</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Questions and answers</p>
+    <h1>Frequently asked questions</h1>
+  </div>
+</section>
+
+<main>
+  <div class="wrap prose">
+    <div class="faq-category">
+      <h2>About the practice</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Do you work with a particular method?</summary>
+          <p>I work from cognitive behavioural therapy (CBT) and complement it with other methods that are supported by research. Together we work out which approach suits your situation best.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the difference between a psychologist and a psychotherapist?</summary>
+          <p>Both are protected professional titles in Sweden that require a licence from the National Board of Health and Welfare (Socialstyrelsen). Psychologist is the basic qualification: a five-year psychology programme followed by a year of supervised practice (PTP) before licensing. Psychotherapist is a further qualification in psychotherapy, taken after another professional degree, for example in psychology, social work or nursing.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does therapy help?</summary>
+          <p>CBT is one of the most extensively researched forms of psychological treatment, with thousands of clinical studies behind it. Research consistently shows that most people who receive CBT feel better afterwards, compared with receiving no treatment at all. How much difference it will make for you cannot be predicted exactly, which is why we follow up and adjust as the treatment goes on.</p>
+        </details>
+      </div>
+    </div>
+    <div class="faq-category">
+      <h2>Booking and prices</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Are sessions covered by the Swedish high-cost protection scheme?</summary>
+          <p>No. This is a private practice outside the regional healthcare system, so sessions are not covered by the high-cost protection scheme (högkostnadsskydd).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use my wellness allowance?</summary>
+          <p>It depends on your employer. Get in touch and we can check what applies in your case. If needed, I can provide a receipt that specifies the visit. In Sweden this allowance is called friskvårdsbidrag.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How quickly will I get a reply?</summary>
+          <p>Usually within 48 hours. I will get back to you with available appointment times.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if I need to cancel?</summary>
+          <p>You can cancel free of charge up to 24 hours before your appointment. For later cancellations or missed appointments, the full fee is charged.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does payment work?</summary>
+          <p>Payment is made by invoice when you book.</p>
+        </details>
+      </div>
+    </div>
+    <div class="faq-category">
+      <h2>During treatment</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What happens in the first session?</summary>
+          <p>Before the first session we have a free 15-minute phone consultation, where we explore whether therapy with me could be right for you. The first session then takes place by video. It is an exploratory session where we try together to understand your situation and what you would like help with. Towards the end we draw up a plan together that feels safe for you, and check that we are a good fit before booking further sessions.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How often do we meet?</summary>
+          <p>Usually once a week, but we adapt the pace to your situation and needs.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long does treatment last?</summary>
+          <p>It varies with your situation and your goals, and cannot be said exactly in advance. Some difficulties may feel more manageable after a few sessions, while others take longer to work through. We set concrete goals together, check regularly how the work is going, and adjust the pace accordingly.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I end treatment whenever I want?</summary>
+          <p>Yes. It is always your treatment, and you decide together with me when it feels right to finish or take a break.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if I feel it is not working?</summary>
+          <p>Tell me. We review how the work is going throughout, and change the approach if something does not feel right.</p>
+        </details>
+      </div>
+    </div>
+    <div class="faq-category">
+      <h2>Confidentiality and security</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Are the sessions confidential?</summary>
+          <p>Yes. All information is handled in accordance with Swedish confidentiality legislation and the Patient Data Act.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is my patient record handled?</summary>
+          <p>Your record is kept securely and with your privacy protected, in accordance with the Patient Data Act.</p>
+        </details>
+      </div>
+    </div>
+    <div class="cta">
+      <p>Would you like to book a first session, or do you have questions about what treatment could look like for you?</p>
+      <a class="btn" href="index.html#contact">Book an appointment</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h4>Ivan Wahlund Psykologi</h4>
+        <p>Licensed psychologist · Sole trader</p>
+        <p>Company reg. no.: [ORG. NO. HERE]</p>
+        <p>kontakt@ivanwahlund.se</p>
+      </div>
+      <div>
+        <h4>The practice</h4>
+        <ul>
+          <li>Registered with IVO's register of healthcare providers</li>
+          <li><a href="index.html#">Patient safety report</a></li>
+          <li><a href="privacy.html">Privacy policy (GDPR)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="index.html#about">About me</a></li>
+          <li><a href="index.html#areas">What I can help with</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('nav.primary > ul > li > a:not(.dropdown-toggle)').forEach(function(link){
+    link.addEventListener('click', function(){
+      var toggle = document.getElementById('nav-toggle');
+      if(toggle) toggle.checked = false;
+    });
+  });
+</script>
+
+</body>
+</html>

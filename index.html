@@ -621,6 +621,30 @@
   .faq-item[open] summary::after{ transform: rotate(45deg); }
   .faq-item p{ color: var(--ink-soft); padding: 0 0 22px 0; margin: 0; max-width: 62ch; }
 
+  /* Priser, format och språk */
+  #priser{ padding-top: 0; }
+  .info-list{ max-width: 760px; margin: 0; border-top: 1px solid var(--line); }
+  .info-row{
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .info-row dt{ font-weight: 500; }
+  .info-row dt small{ display: block; font-weight: 400; color: var(--ink-soft); font-size: var(--fs-2xs); margin-top: 2px; }
+  .info-row dd{ margin: 0; color: var(--ink-soft); }
+  @media (max-width: 600px){
+    .info-row{ grid-template-columns: 1fr; gap: 4px; }
+  }
+  mark.tbd{
+    background: #FBEFD9;
+    color: var(--ink);
+    padding: 0.05em 0.35em;
+    border-radius: 3px;
+    font-size: 0.92em;
+  }
+
   /* Dark statement + contact section (Calmia-style) */
   .statement{
     background: var(--cream-alt);
@@ -757,9 +781,9 @@
       </ul>
     </nav>
     <nav class="language-switch" aria-label="Språk">
-      <a href="#" lang="en" aria-label="English" onclick="event.preventDefault()">EN</a>
+      <a href="en/index.html" lang="en" hreflang="en" aria-label="English">EN</a>
       <span aria-hidden="true">/</span>
-      <a href="#" lang="sv" aria-label="Svenska" aria-current="page" onclick="event.preventDefault()">SE</a>
+      <a href="index.html" lang="sv" aria-label="Svenska" aria-current="page">SE</a>
     </nav>
   </div>
 </header>
@@ -769,7 +793,7 @@
   <section class="sea-hero">
     <video id="seaVideo" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
       <source src="assets/video/kandidat-10-lang-360.mp4" type="video/mp4" media="(max-width: 700px)">
-      <source src="assets/video/kandidat-10-lang-720-60fps.mp4" type="video/mp4">
+      <source src="assets/video/kandidat-10-lang-720.mp4" type="video/mp4">
     </video>
     <div class="sea-scrim" aria-hidden="true"></div>
     <div class="sea-title">
@@ -803,6 +827,7 @@
              t.ex. https://boka.kaddio.com/ivanwahlund, eller ersätt <a> med
              Kaddios inbäddade bokningswidget/skript när den är klar. -->
         <a class="btn" id="boka-tid-btn" href="#kontakt">Boka tid</a>
+        <a class="btn ghost" href="om-mig.html">Mer om mig</a>
       </div>
     </div>
   </section>
@@ -815,13 +840,13 @@
       <ol class="steps">
         <li>
           <span class="num">1</span>
-          <h3>Kostnadsfritt inledande samtal</h3>
-          <p>Ett kort videosamtal där vi går igenom vad du söker hjälp med och om vi passar för varandra.</p>
+          <h3>Kostnadsfri telefonkonsultation</h3>
+          <p>Ett telefonsamtal på 15 minuter där vi utforskar om terapi hos mig kan vara något för dig. Konsultationen är kostnadsfri.</p>
         </li>
         <li>
           <span class="num">2</span>
           <h3>Kartläggning</h3>
-          <p>1–2 samtal, inklusive det inledande samtalet, ägnas åt att förstå din situation och sätta ett gemensamt mål för terapin.</p>
+          <p>Terapin börjar med 1–2 samtal via video, inklusive det inledande samtalet. Där försöker vi förstå din situation och sätter ett gemensamt mål för terapin.</p>
         </li>
         <li>
           <span class="num">3</span>
@@ -911,6 +936,30 @@
         </details>
       </div>
       <p class="section-link"><a href="faq.html">Se alla vanliga frågor</a></p>
+    </div>
+  </section>
+
+  <section id="priser">
+    <div class="wrap">
+      <div class="section-head"><h2>Praktisk information</h2></div>
+      <dl class="info-list">
+        <div class="info-row">
+          <dt>Telefonkonsultation<small>15 minuter</small></dt>
+          <dd>Kostnadsfri</dd>
+        </div>
+        <div class="info-row">
+          <dt>Samtal via video<small>60 minuter</small></dt>
+          <dd>1 200 kr</dd>
+        </div>
+        <div class="info-row">
+          <dt>Format</dt>
+          <dd>Telefonkonsultationen sker per telefon. Alla andra samtal sker via video.</dd>
+        </div>
+        <div class="info-row">
+          <dt>Språk</dt>
+          <dd>Svenska eller engelska</dd>
+        </div>
+      </dl>
     </div>
   </section>
 

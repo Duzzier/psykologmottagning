@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ivan Wahlund — Licensed psychologist</title>
+<meta name="description" content="Ivan Wahlund, licensed psychologist in Sweden. Individual online therapy for adults, in Swedish or English: anxiety, stress, low mood, relationships and life crises.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FFFFFF;
+    --cream-alt: #F3F5F6;
+    --ink: #16191B;
+    --ink-soft: #5B6469;
+    --olive: #1F5F6B;
+    --olive-deep: #174A54;
+    --gold: #1F5F6B;
+    --dark: #FFFFFF;
+    --dark-text: #16191B;
+    --line: #DEE3E5;
+    --max: 800px;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --ease: cubic-bezier(.4,0,.2,1);
+    --transition-fast: 0.15s var(--ease);
+    --transition-base: 0.25s var(--ease);
+
+    --fs-2xs: 0.9rem;
+    --fs-xs: 1rem;
+    --fs-base: 1.05rem;
+    --fs-md: 1.2rem;
+    --fs-lg: 1.3rem;
+    --fs-callout: 1.75rem;
+    --fs-xl: 2.1rem;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3{
+    font-family: 'EB Garamond', Garamond, Georgia, serif;
+    font-weight: 500;
+    line-height: 1.12;
+    margin: 0 0 0.5em 0;
+    color: var(--ink);
+  }
+  h2{ font-size: clamp(2.2rem, 3.7vw, 2.95rem); }
+
+  a{ color: var(--olive-deep); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .wrap{ max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .prose{ max-width: var(--max); }
+  .prose p{ font-size: var(--fs-md); }
+  .om-mig-grid{
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 56px;
+    align-items: center;
+  }
+  .om-mig-grid .prose{ max-width: none; }
+  #areas .om-mig-grid{ margin-bottom: 48px; }
+  @media (min-width: 901px){
+    #areas .om-mig-grid{ align-items: end; }
+    #areas .om-mig-photo{ aspect-ratio: 1 / 1; max-width: 340px; justify-self: end; }
+  }
+  #areas .fit-list{ margin-bottom: 0; }
+  .om-mig-photo{
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    background: var(--cream-alt);
+  }
+  .om-mig-photo img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  @media (max-width: 900px){
+    .om-mig-grid{ grid-template-columns: 1fr; gap: 32px; }
+    .om-mig-photo{ order: -1; max-width: 360px; margin: 0 auto; }
+  }
+
+  /* Fullskärms-hero med havsvideo */
+  .sea-hero{
+    position: relative;
+    height: calc(100svh - 64px);
+    min-height: 460px;
+    max-height: 920px;
+    overflow: hidden;
+    background: #33444c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0;
+  }
+  .sea-hero video{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sea-scrim{
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 46% 34% at 50% 50%, rgba(22,25,27,0.34), rgba(22,25,27,0) 100%),
+      linear-gradient(180deg, rgba(22,25,27,0.08), rgba(22,25,27,0.2));
+  }
+  .sea-title{ position: relative; z-index: 1; padding: 0 28px; color: #fff; text-shadow: 0 1px 22px rgba(0,0,0,0.35); }
+  .sea-title h1{
+    color: #fff;
+    font-size: clamp(3.2rem, 9vw, 6.4rem);
+    line-height: 1;
+    margin: 0 0 0.2em;
+    letter-spacing: -0.01em;
+  }
+  .sea-kicker{
+    font-size: var(--fs-2xs);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    opacity: 0.92;
+  }
+  .sea-name{
+    font-family: 'EB Garamond', Garamond, Georgia, serif;
+    font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+    font-weight: 500;
+    margin: 0 0 10px;
+  }
+  .sea-sub{ font-size: var(--fs-xs); opacity: 0.92; margin: 0; }
+  .sea-scroll{
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+  }
+  .sea-scroll:hover{ opacity: 1; }
+  .sea-scroll svg{ width: 26px; height: 26px; filter: drop-shadow(0 1px 6px rgba(0,0,0,0.4)); }
+  .sea-scroll.is-hidden{ opacity: 0; pointer-events: none; }
+  .intro{ padding: 64px 0 56px; text-align: center; }
+  .intro .lede{
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: var(--fs-md);
+    margin: 0 auto 30px;
+  }
+  .intro .btn-row{ justify-content: center; }
+  #about .om-mig-photo{ aspect-ratio: 4 / 5; max-width: 380px; justify-self: end; }
+  @media (max-width: 900px){ #about .om-mig-photo{ justify-self: center; } }
+
+  /* Legitimerad psykolog band */
+  .credential-band{
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .credential-band .band-bg{
+    position: absolute;
+    inset: 0;
+    background: url('../assets/images/legitimerad-ivan.jpg') center 60%/cover no-repeat;
+  }
+  .credential-band .band-scrim{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, rgba(22,25,27,0.93) 0%, rgba(22,25,27,0.82) 42%, rgba(22,25,27,0.45) 100%);
+  }
+  .credential-band .wrap{
+    position: relative;
+    z-index: 1;
+    padding: 64px 28px;
+    width: 100%;
+  }
+  .credential-band h2{
+    color: #fff;
+    max-width: 16ch;
+  }
+  .credential-grid{
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+    align-items: start;
+    margin-top: 28px;
+  }
+  .credential-band .lead{
+    color: #fff;
+    font-weight: 600;
+    font-size: var(--fs-md);
+    margin-bottom: 12px;
+  }
+  .credential-band .lead ~ p{ color: rgba(255,255,255,0.82); }
+  .credential-list small{
+    display: block;
+    color: rgba(255,255,255,0.62);
+    font-size: var(--fs-2xs);
+  }
+  .credential-list{
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .credential-list li{
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    color: rgba(255,255,255,0.92);
+    font-size: var(--fs-base);
+  }
+  .credential-list .icon{
+    flex: none;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.55);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+  @media (max-width: 820px){
+    .credential-grid{ grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  /* Header */
+  header.site{
+    padding: 18px 0;
+    position: relative;
+    z-index: 30;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+  header.site .wrap{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .brand{
+    font-family: 'EB Garamond', Garamond, Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.005em;
+  }
+  nav.primary ul{
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  nav.primary a{
+    color: var(--dark-text);
+    text-decoration: none;
+    font-size: var(--fs-xs);
+    opacity: 0.92;
+    transition: opacity var(--transition-fast);
+  }
+  nav.primary a:hover{ opacity: 1; text-decoration: underline; }
+  nav.primary li{ position: relative; }
+  nav.primary .dropdown-toggle{ display:inline-flex; align-items:center; gap:5px; cursor: pointer; }
+  nav.primary .caret{ font-size: 0.65em; opacity: 0.75; }
+  nav.primary .dropdown-menu{
+    list-style: none;
+    margin: 0; padding: 8px 0;
+    position: absolute;
+    top: 100%; left: 0;
+    margin-top: 10px;
+    min-width: 260px;
+    background: var(--dark);
+    border: 1px solid rgba(22,25,27,0.14);
+  box-shadow: 0 10px 28px rgba(22,25,27,0.10);
+    border-radius: var(--radius-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+    z-index: 40;
+  }
+  nav.primary li:hover > .dropdown-menu,
+  nav.primary li:focus-within > .dropdown-menu{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  nav.primary .dropdown-menu li{ position: static; }
+  nav.primary .dropdown-menu a{
+    display: block;
+    padding: 9px 18px;
+    white-space: nowrap;
+    opacity: 0.82;
+    font-size: var(--fs-xs);
+  }
+  nav.primary .dropdown-menu a:hover{ opacity: 1; background: rgba(22,25,27,0.06); text-decoration: none; }
+  .nav-toggle{ display:none; }
+  .menu-btn{
+    display:none;
+    background:none; border:1px solid var(--line); border-radius: var(--radius-sm);
+    padding: 8px 12px; font-size: var(--fs-xs); cursor:pointer; color: var(--dark-text);
+  }
+
+  @media (max-width: 720px){
+    nav.primary{
+      display:none;
+      position: absolute;
+      left:0; right:0; top: 100%;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      padding: 4px 0;
+    }
+    nav.primary ul{ flex-direction: column; padding: 18px 28px; gap: 16px; }
+    nav.primary .dropdown-menu{
+      position: static;
+      opacity: 1; visibility: visible; transform: none;
+      background: transparent;
+      border: none;
+      padding: 10px 0 0 16px;
+      margin-top: 10px;
+      min-width: 0;
+    }
+    nav.primary .dropdown-menu li + li{ margin-top: 10px; }
+    nav.primary .dropdown-menu a{ padding: 0; font-size: var(--fs-2xs); opacity: 0.75; }
+    .nav-toggle:checked ~ nav.primary{ display:block; }
+    .menu-btn{ display:inline-block; }
+  }
+
+  /* Hero — split layout: text left, portrait photo right */
+  .hero{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    background: var(--cream);
+    padding: 0;
+  }
+  .hero-inner{
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 56px;
+    align-items: center;
+    max-width: 1120px;
+    width: 100%;
+    padding: 72px 28px 64px;
+  }
+  .hero-text{
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .hero-photo{
+    position: relative;
+    overflow: hidden;
+    background: var(--cream-alt);
+    border-radius: var(--radius-md);
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    max-width: 420px;
+    justify-self: end;
+  }
+
+  .hero-photo-img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+  .hero-photo .placeholder-label{
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    color: rgba(22,25,27,0.55);
+    font-size: var(--fs-xs);
+    text-align: center;
+    max-width: 260px;
+    line-height: 1.5;
+    padding: 0 20px;
+  }
+  @media (max-width: 900px){
+    .hero-inner{ grid-template-columns: 1fr; }
+    .hero{ min-height: auto; }
+    .hero-inner{ padding: 40px 28px 48px; gap: 32px; }
+    .hero-photo{ max-width: 100%; order: -1; justify-self: stretch; }
+  }
+  .hero-kicker{
+    color: var(--olive);
+    font-size: var(--fs-2xs);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero-credentials{
+    color: var(--ink-soft);
+    font-size: var(--fs-2xs);
+    margin: 0;
+  }
+  .hero h1{
+    font-family: 'EB Garamond', Garamond, Georgia, serif;
+    font-weight: 600;
+    color: var(--dark-text);
+    font-size: clamp(3rem, 6vw, 4.8rem);
+    line-height: 1.0;
+    margin: 0 0 0.2em 0;
+    letter-spacing: -0.01em;
+  }
+  .hero .lede{
+    max-width: 54ch;
+    color: var(--ink-soft);
+    font-size: var(--fs-md);
+    margin-bottom: 30px;
+  }
+  .btn{
+    display: inline-block;
+    background: var(--olive);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 13px 26px;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-base);
+    font-weight: 500;
+    border: 1px solid var(--olive);
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  }
+  .btn:hover{ background: var(--olive-deep); transform: translateY(-2px); }
+  .btn.ghost{
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn.ghost:hover{ border-color: var(--ink); background: transparent; }
+  .btn.on-cream{ background: var(--olive); border-color: var(--olive); color: var(--cream); align-self: flex-start; }
+  .btn.on-cream:hover{ background: var(--olive-deep); border-color: var(--olive-deep); }
+  .btn-row{ display:flex; gap: 14px; flex-wrap: wrap; }
+
+  /* Facts strip under the hero */
+  .facts{
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--cream-alt);
+  }
+  .facts dl{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 32px;
+    margin: 0;
+    padding: 22px 0;
+  }
+  .facts dt{ font-size: var(--fs-2xs); color: var(--ink-soft); margin-bottom: 4px; }
+  .facts dd{ margin: 0; font-size: var(--fs-xs); font-weight: 500; }
+  .facts dd small{ display: block; font-size: var(--fs-2xs); font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
+  @media (max-width: 720px){
+    .facts dl{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+  }
+
+  /* Sections generic */
+  section{ padding: 84px 0; }
+  section.alt{ background: var(--cream-alt); }
+  .section-head{ margin-bottom: 40px; }
+  .section-lede{
+    color: var(--ink-soft);
+    font-size: var(--fs-md);
+    margin-top: 10px;
+    max-width: 44ch;
+  }
+  .section-link{
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  #faq .section-link{ border-top: none; }
+  .section-link a{
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+    text-decoration: none;
+  }
+  .section-link a:hover{ color: var(--olive); }
+
+  /* About */
+
+  /* Approach steps */
+  .steps{
+    list-style:none; margin:0; padding:0;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+  }
+  .steps li{ padding: 28px 24px 28px 0; }
+  .steps .num{
+    font-family: 'EB Garamond', Garamond, Georgia, serif;
+    color: var(--gold);
+    font-size: var(--fs-callout);
+    display:block;
+    margin-bottom: 10px;
+  }
+  .steps h3{ font-size: 1.42rem; margin-bottom: 8px; }
+  .steps p{ color: var(--ink-soft); font-size: var(--fs-xs); margin:0; max-width: 34ch; }
+  @media (max-width: 780px){
+    .steps{ grid-template-columns: 1fr; }
+    .steps li{ border-bottom: 1px solid var(--line); }
+  }
+
+  /* Focus areas */
+  /* Två lika långa kolumner som läses uppifrån och ner.
+     Antalet rader (7) = hälften av punkterna; justera om listan ändras. */
+  .areas-list{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+    column-gap: 64px;
+    list-style: none;
+    margin: 0; padding: 0;
+    max-width: 100%;
+    font-size: var(--fs-md);
+  }
+  .areas-list li{
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .areas-list li a{
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    transition: color var(--transition-fast);
+  }
+  .areas-list li a:hover{ color: var(--olive-deep); }
+  @media (max-width: 600px){
+    .areas-list{ grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+  }
+  .fit-list{
+    list-style: none;
+    margin: 24px 0 44px;
+    padding: 0;
+    max-width: 60ch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .fit-list li{
+    position: relative;
+    padding-left: 22px;
+    color: var(--ink-soft);
+    font-size: var(--fs-base);
+  }
+  .fit-list li::before{
+    content: "";
+    position: absolute;
+    left: 0; top: 0.65em;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--olive);
+  }
+
+  /* FAQ */
+  .faq-list{ max-width: 760px; }
+  .faq-item{ border-bottom: 1px solid var(--line); }
+  .faq-item summary{
+    cursor: pointer;
+    padding: 18px 0;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: var(--fs-base);
+    font-weight: 500;
+    line-height: 1.45;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker{ display: none; }
+  .faq-item summary::after{
+    content: "+";
+    font-size: 1.4rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+  }
+  .faq-item[open] summary::after{ transform: rotate(45deg); }
+  .faq-item p{ color: var(--ink-soft); padding: 0 0 22px 0; margin: 0; max-width: 62ch; }
+
+  /* Prices, format and language */
+  #prices{ padding-top: 0; }
+  .info-list{ max-width: 760px; margin: 0; border-top: 1px solid var(--line); }
+  .info-row{
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .info-row dt{ font-weight: 500; }
+  .info-row dt small{ display: block; font-weight: 400; color: var(--ink-soft); font-size: var(--fs-2xs); margin-top: 2px; }
+  .info-row dd{ margin: 0; color: var(--ink-soft); }
+  @media (max-width: 600px){
+    .info-row{ grid-template-columns: 1fr; gap: 4px; }
+  }
+  mark.tbd{
+    background: #FBEFD9;
+    color: var(--ink);
+    padding: 0.05em 0.35em;
+    border-radius: 3px;
+    font-size: 0.92em;
+  }
+
+  /* Dark statement + contact section (Calmia-style) */
+  .statement{
+    background: var(--cream-alt);
+    color: var(--dark-text);
+    position: relative;
+    overflow: hidden;
+    padding: 76px 0 60px;
+  }
+  .statement .philosophy{
+    max-width: 52ch;
+    font-family: 'EB Garamond', Garamond, Georgia, serif;
+    font-size: var(--fs-callout);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--dark-text);
+    margin-bottom: 46px;
+  }
+  .statement .contact-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding-top: 46px;
+  }
+  @media (max-width: 780px){ .statement .contact-grid{ grid-template-columns: 1fr; } }
+  .statement-top{
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 56px;
+    align-items: center;
+    margin-bottom: 46px;
+  }
+  .statement-top .philosophy{ margin-bottom: 0; }
+  @media (max-width: 780px){
+    .statement-top{ grid-template-columns: 1fr; gap: 28px; }
+  }
+  .video-frame{
+    position: relative;
+    margin: 0;
+    width: 100%;
+    max-width: 400px;
+    justify-self: end;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .video-frame img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+  }
+  .video-frame figcaption{
+    position: absolute;
+    left: 12px; bottom: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: rgba(22,25,27,0.62);
+    color: #fff;
+    font-size: var(--fs-2xs);
+    line-height: 1.4;
+  }
+  .statement .contact-grid form{ display:flex; flex-direction:column; gap: 16px; }
+  .field label{ display:block; font-size: var(--fs-2xs); color: rgba(22,25,27,0.7); margin-bottom: 6px; }
+  .field input, .field textarea{
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+    font-family: inherit;
+    font-size: var(--fs-base);
+    color: var(--dark-text);
+  }
+  .field input::placeholder, .field textarea::placeholder{ color: rgba(22,25,27,0.4); }
+  .field textarea{ min-height: 110px; resize: vertical; }
+
+
+  /* Footer */
+  footer{
+    background: var(--dark);
+    color: rgba(22,25,27,0.6);
+    padding: 40px 0 50px;
+    font-size: var(--fs-2xs);
+    border-top: 1px solid rgba(22,25,27,0.12);
+  }
+  footer .grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 30px; }
+  footer h4{
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--dark-text);
+    font-size: var(--fs-2xs);
+    margin: 0 0 10px 0;
+  }
+  footer p{ margin: 0 0 6px 0; }
+  footer ul{ list-style:none; margin:0; padding:0; }
+  footer li{ margin-bottom: 6px; }
+  footer a{ color: rgba(22,25,27,0.6); }
+  @media (max-width: 700px){ footer .grid{ grid-template-columns: 1fr; } }
+
+  /* Language placeholders */
+  header.site .wrap{ gap: 12px; }
+  .brand{ flex-shrink: 0; }
+  nav.primary{ margin-left: auto; }
+  nav.primary ul{ flex-wrap: wrap; justify-content: flex-end; }
+  .language-switch{ display: flex; gap: 6px; flex-shrink: 0; font-size: var(--fs-2xs); }
+  .language-switch a{ color: var(--ink-soft); text-decoration: none; }
+  .language-switch a:hover{ text-decoration: underline; }
+  .language-switch a[aria-current="page"]{ color: var(--ink); font-weight: 600; }
+  @media (max-width: 720px){
+    .menu-btn{ margin-left: auto; }
+    nav.primary ul{ justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#">Ivan Wahlund</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="menu-btn" aria-label="Open menu">Menu</label>
+    <nav class="primary" aria-label="Main menu">
+      <ul>
+        <li><a href="#about">About me</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="cbt.html">What is CBT?</a></li>
+        <li><a href="#areas">What I can help with</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav class="language-switch" aria-label="Language">
+      <a href="index.html" lang="en" aria-label="English" aria-current="page">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html" lang="sv" hreflang="sv" aria-label="Svenska">SE</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="sea-hero">
+    <video id="seaVideo" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+      <source src="../assets/video/kandidat-10-lang-360.mp4" type="video/mp4" media="(max-width: 700px)">
+      <source src="../assets/video/kandidat-10-lang-720.mp4" type="video/mp4">
+    </video>
+    <div class="sea-scrim" aria-hidden="true"></div>
+    <div class="sea-title">
+      <h1>Online therapy</h1>
+      <p class="sea-name">Ivan Wahlund, licensed psychologist</p>
+    </div>
+    <a class="sea-scroll" href="#about" aria-label="Scroll down">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+    </a>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="om-mig-grid">
+        <div class="prose">
+          <h2>About me</h2>
+          <p>I am a licensed psychologist, trained on the psychology programme at Karolinska Institutet. I have worked in child and adolescent psychiatry (BUP) and in specialist adult psychiatry. Alongside my clinical work, I have also worked in disability support services (LSS) and in psychological research at Karolinska Institutet. The principles that have always guided my treatment are warmth, a clear sense of purpose and methods grounded in research. I firmly believe that therapy built on these elements can help anyone who wants to make a meaningful change.</p>
+          <p>My therapeutic work does not follow a fixed template. It is tailored to your needs. I take into account the different things that affect how you feel, and together we draw up a map that helps explain your situation and can open the way to change.</p>
+        </div>
+        <div class="om-mig-photo">
+          <img src="../assets/images/ivan-hero.jpg" alt="Ivan Wahlund" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro" id="intro">
+    <div class="wrap">
+      <div class="btn-row">
+        <!-- KADDIO-INTEGRATION: byt href nedan mot din bokningslänk från Kaddio,
+             t.ex. https://boka.kaddio.com/ivanwahlund, eller ersätt <a> med
+             Kaddios inbäddade bokningswidget/skript när den är klar. -->
+        <a class="btn" id="boka-tid-btn" href="#contact">Book an appointment</a>
+        <a class="btn ghost" href="about.html">More about me</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <h3>Free phone consultation</h3>
+          <p>A 15-minute phone call where we explore whether therapy with me could be right for you. The consultation is free of charge.</p>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <h3>Assessment</h3>
+          <p>Therapy starts with one or two video sessions, including the first session. In these we work to understand your situation and agree on a shared goal for therapy.</p>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <h3>Regular sessions</h3>
+          <p>We stay in regular contact, usually weekly, though this can be adapted to your wishes and needs.</p>
+        </li>
+      </ol>
+      <p class="section-link"><a href="cbt.html">Read more about what CBT involves</a></p>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="wrap">
+      <div class="om-mig-grid">
+        <div>
+          <div class="section-head">
+            <h2>What I can help with</h2>
+            <p class="section-lede">When we meet, I take your needs into account and adapt the therapy to your situation. Whether or not you have a diagnosis, therapy with me can help you grow as a person. Therapy with me may suit you if you:</p>
+          </div>
+          <ul class="fit-list">
+            <li>Keep getting stuck in negative thought patterns</li>
+            <li>Want concrete tools for dealing with life's challenges</li>
+            <li>Are looking for support through a difficult period or life event</li>
+            <li>Want to understand yourself better and develop as a person</li>
+          </ul>
+        </div>
+        <div class="om-mig-photo">
+          <img src="../assets/images/skogsback-web.jpg" alt="A stream running through a green forest" loading="lazy">
+        </div>
+      </div>
+      <ul class="areas-list">
+        <li>Depression and low mood</li>
+        <li>All types of anxiety</li>
+        <li>Grief</li>
+        <li>Stress-related ill health</li>
+        <li>Obsessive-compulsive disorder (OCD)</li>
+        <li>Perfectionism</li>
+        <li>Negative self-image</li>
+        <li>Specific phobias</li>
+        <li>Minority stress</li>
+        <li>Coping with a crisis</li>
+        <li>Sleep problems</li>
+        <li>Anger and aggression</li>
+        <li>Procrastination</li>
+        <li>ADHD and autism</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="credential-band">
+    <div class="band-bg" aria-hidden="true"></div>
+    <div class="band-scrim" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2>Licensed psychologist — what does that mean?</h2>
+      <div class="credential-grid">
+        <div>
+          <p class="lead">Psychologist is a protected professional title in Sweden. Only those licensed by the National Board of Health and Welfare (Socialstyrelsen) may call themselves a licensed psychologist.</p>
+          <p>As a licensed psychologist, I carry professional responsibility for my work and am supervised by the Health and Social Care Inspectorate (IVO). This means I follow the laws and regulations that apply to my licence.</p>
+        </div>
+        <div>
+          <ul class="credential-list">
+            <li><span class="icon" aria-hidden="true">→</span><span>Duty of confidentiality <small>Patient Safety Act (patientsäkerhetslagen)</small></span></li>
+            <li><span class="icon" aria-hidden="true">→</span><span>Patient records <small>Patient Data Act (patientdatalagen)</small></span></li>
+            <li><span class="icon" aria-hidden="true">→</span><span>Practice based on science and proven experience <small>Patient Safety Act (patientsäkerhetslagen)</small></span></li>
+            <li><span class="icon" aria-hidden="true">→</span><span>Protection of your personal data <small>General Data Protection Regulation (GDPR)</small></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2>Frequently asked questions</h2></div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Are sessions covered by the Swedish high-cost protection scheme?</summary>
+          <p>No. This is a private practice outside the regional healthcare system, so sessions are not covered by the high-cost protection scheme (högkostnadsskydd).</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if I need to cancel?</summary>
+          <p>You can cancel free of charge up to 24 hours before your appointment. For later cancellations or missed appointments, the full fee is charged.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are the sessions confidential?</summary>
+          <p>Yes. All information is handled in accordance with Swedish confidentiality legislation and the Patient Data Act.</p>
+        </details>
+      </div>
+      <p class="section-link"><a href="faq.html">See all frequently asked questions</a></p>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="section-head"><h2>Practical information</h2></div>
+      <dl class="info-list">
+        <div class="info-row">
+          <dt>Phone consultation<small>15 minutes</small></dt>
+          <dd>Free of charge</dd>
+        </div>
+        <div class="info-row">
+          <dt>Video session<small>60 minutes</small></dt>
+          <dd>SEK 1,200</dd>
+        </div>
+        <div class="info-row">
+          <dt>Format</dt>
+          <dd>The consultation takes place by phone. All other sessions take place by video.</dd>
+        </div>
+        <div class="info-row">
+          <dt>Language</dt>
+          <dd>Swedish or English</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="statement" id="contact">
+    <div class="wrap">
+      <div class="statement-top">
+        <p class="philosophy">Therapy should feel safe and understandable from the very first session: a clear purpose, a clear direction, and room to say so if something is not working.</p>
+        <figure class="video-frame">
+          <img src="../assets/images/videosamtal.jpg" alt="Ivan Wahlund looking into the camera during a video call" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <p style="max-width:44ch; color:var(--ink-soft); margin-bottom:24px;">Book an appointment directly through the booking system, or send a short description of what you would like help with and I will get back to you within two working days.</p>
+          <!-- KADDIO-INTEGRATION: samma bokningsknapp som i hero-sektionen. -->
+          <a class="btn" href="#" id="boka-tid-btn-2">Book an appointment</a>
+        </div>
+        <form action="mailto:kontakt@ivanwahlund.se" method="post" enctype="text/plain">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="Name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="Email" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="Message" required></textarea>
+          </div>
+          <button type="submit" class="btn on-cream">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h4>Ivan Wahlund Psykologi</h4>
+        <p>Licensed psychologist · Sole trader</p>
+        <p>Company reg. no.: [ORG. NO. HERE]</p>
+        <p>kontakt@ivanwahlund.se</p>
+      </div>
+      <div>
+        <h4>The practice</h4>
+        <ul>
+          <li>Registered with IVO's register of healthcare providers</li>
+          <li><a href="#">Patient safety report</a></li>
+          <li><a href="privacy.html">Privacy policy (GDPR)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="#about">About me</a></li>
+          <li><a href="#areas">What I can help with</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var v = document.getElementById('seaVideo');
+    if(!v) return;
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      v.pause();
+    } else {
+      var p = v.play();
+      if(p && p.catch) p.catch(function(){});
+    }
+  })();
+</script>
+<script>
+  (function(){
+    var cue = document.querySelector('.sea-scroll');
+    if(!cue) return;
+    function update(){ cue.classList.toggle('is-hidden', window.scrollY > 40); }
+    window.addEventListener('scroll', update, {passive:true});
+    update();
+  })();
+</script>
+<script>
+  document.querySelectorAll('nav.primary a').forEach(function(link){
+    link.addEventListener('click', function(){
+      document.getElementById('nav-toggle').checked = false;
+    });
+  });
+
+</script>
+
+</body>
+</html>
