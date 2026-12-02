@@ -7,7 +7,7 @@
 <meta name="description" content="Ivan Wahlund, licensed psychologist in Sweden. Individual online therapy for adults, in Swedish or English: anxiety, stress, low mood, relationships and life crises.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --cream: #FFFFFF;
@@ -104,6 +104,55 @@
   @media (max-width: 900px){
     .om-mig-grid{ grid-template-columns: 1fr; gap: 32px; }
     .om-mig-photo{ order: -1; max-width: 360px; margin: 0 auto; }
+  }
+
+  /* Startsida: text till vänster, avrundat foto till höger */
+  .start-hero{ position: relative; overflow: hidden; background: var(--olive-deep) url('../assets/images/fjord-morgon.jpg') center 50% / cover no-repeat; color: var(--cream); padding: 52px 0 56px; }
+  .start-hero::after{ content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--olive-deep) 88%, transparent) 0%, color-mix(in srgb, var(--olive-deep) 74%, transparent) 42%, color-mix(in srgb, var(--olive-deep) 18%, transparent) 100%); }
+  .start-hero .wrap{ position: relative; z-index: 1; }
+  .start-grid{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .start-kicker{
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin: 0 0 22px;
+  }
+  .start-text h1{
+    font-size: clamp(3rem, 5.6vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.55em;
+    max-width: 12ch;
+    color: var(--cream);
+  }
+  .start-text h1 em{ display: block; font-style: italic; font-weight: 400; color: var(--cream); }
+  .start-hero .btn{ background: var(--cream); color: var(--olive-deep); border-color: var(--cream); }
+  .start-hero .btn:hover{ background: var(--cream-alt); border-color: var(--cream-alt); }
+  .start-hero .btn.ghost{ background: transparent; color: var(--cream); border-color: rgba(255, 255, 255, 0.6); }
+  .start-hero .btn.ghost:hover{ border-color: var(--cream); background: transparent; }
+  .start-photo{
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    max-width: 480px;
+    justify-self: end;
+    border: 6px solid var(--cream);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--cream-alt);
+  }
+  .start-photo img{ display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+  @media (max-width: 900px){
+    .start-hero{ padding: 44px 0 48px; }
+    .start-hero::after{ background: linear-gradient(180deg, color-mix(in srgb, var(--olive-deep) 82%, transparent) 0%, color-mix(in srgb, var(--olive-deep) 70%, transparent) 55%, color-mix(in srgb, var(--olive-deep) 40%, transparent) 100%); }
+      .start-grid{ grid-template-columns: 1fr; gap: 36px; }
+    .start-photo{ justify-self: start; max-width: 380px; }
   }
 
   /* Fullskärms-hero med havsvideo */
@@ -774,7 +823,7 @@
       <ul>
         <li><a href="#about">About me</a></li>
         <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="cbt.html">What is CBT?</a></li>
+        <li><a href="cbt.html">My method</a></li>
         <li><a href="#areas">What I can help with</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -790,44 +839,34 @@
 
 <main>
 
-  <section class="sea-hero">
-    <video id="seaVideo" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
-      <source src="../assets/video/kandidat-10-lang-360.mp4" type="video/mp4" media="(max-width: 700px)">
-      <source src="../assets/video/kandidat-10-lang-720.mp4" type="video/mp4">
-    </video>
-    <div class="sea-scrim" aria-hidden="true"></div>
-    <div class="sea-title">
-      <h1>Online therapy</h1>
-      <p class="sea-name">Ivan Wahlund, licensed psychologist</p>
-    </div>
-    <a class="sea-scroll" href="#about" aria-label="Scroll down">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
-    </a>
-  </section>
 
-  <section id="about">
+  <section class="start-hero">
     <div class="wrap">
-      <div class="om-mig-grid">
-        <div class="prose">
-          <h2>About me</h2>
-          <p>I am a licensed psychologist, trained on the psychology programme at Karolinska Institutet. I have worked in child and adolescent psychiatry (BUP) and in specialist adult psychiatry. Alongside my clinical work, I have also worked in disability support services (LSS) and in psychological research at Karolinska Institutet. The principles that have always guided my treatment are warmth, a clear sense of purpose and methods grounded in research. I firmly believe that therapy built on these elements can help anyone who wants to make a meaningful change.</p>
-          <p>My therapeutic work does not follow a fixed template. It is tailored to your needs. I take into account the different things that affect how you feel, and together we draw up a map that helps explain your situation and can open the way to change.</p>
+      <div class="start-grid">
+        <div class="start-text">
+          <p class="start-kicker">Licensed psychologist · Psychotherapy online</p>
+          <h1>Real <em>change</em></h1>
+          <div class="btn-row">
+            <!-- KADDIO-INTEGRATION: byt href nedan mot din bokningslänk från Kaddio,
+                 t.ex. https://boka.kaddio.com/ivanwahlund, eller ersätt <a> med
+                 Kaddios inbäddade bokningswidget/skript när den är klar. -->
+            <a class="btn" id="boka-tid-btn" href="#contact">Book a phone consultation</a>
+            <a class="btn ghost" href="about.html">More about me</a>
+          </div>
         </div>
-        <div class="om-mig-photo">
-          <img src="../assets/images/ivan-hero.jpg" alt="Ivan Wahlund" loading="lazy">
+        <div class="start-photo">
+          <img src="../assets/images/ivan-hero.jpg" alt="Ivan Wahlund" loading="eager">
         </div>
       </div>
     </div>
   </section>
 
-  <section class="intro" id="intro">
+  <section id="about">
     <div class="wrap">
-      <div class="btn-row">
-        <!-- KADDIO-INTEGRATION: byt href nedan mot din bokningslänk från Kaddio,
-             t.ex. https://boka.kaddio.com/ivanwahlund, eller ersätt <a> med
-             Kaddios inbäddade bokningswidget/skript när den är klar. -->
-        <a class="btn" id="boka-tid-btn" href="#contact">Book an appointment</a>
-        <a class="btn ghost" href="about.html">More about me</a>
+      <div class="prose">
+        <h2>About me</h2>
+        <p>I am a licensed psychologist, trained on the psychology programme at Karolinska Institutet. I have worked in child and adolescent psychiatry (BUP) and in specialist adult psychiatry. Alongside my clinical work, I have also worked in disability support services (LSS) and in psychological research at Karolinska Institutet. The principles that have always guided my treatment are warmth, a clear sense of purpose and methods grounded in research. I firmly believe that therapy built on these elements can help anyone who wants to make a meaningful change.</p>
+        <p>My therapeutic work does not follow a fixed template. It is tailored to your needs. I take into account the different things that affect how you feel, and together we draw up a map that helps explain your situation and can open the way to change.</p>
       </div>
     </div>
   </section>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What is CBT? — Ivan Wahlund</title>
+<title>My method — Ivan Wahlund</title>
 <meta name="description" content="An introduction to cognitive behavioural therapy (CBT): what the method involves and how a course of treatment works.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,6 +227,12 @@ main ul.links{
   column-gap: 32px;
 }
 main ul.links li{ padding: 8px 0; break-inside: avoid; }
+main .metod-lista{ border-top: 1px solid var(--line); margin: 1.2em 0 0; }
+main .metod:last-child{ border-bottom: none; }
+main .metod{ position: relative; padding: 18px 0 8px 20px; border-bottom: 1px solid var(--line); }
+main .metod::before{ content: ""; position: absolute; left: 0; top: 31px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+main .metod h3{ margin: 0 0 0.3em; font-size: 1.2rem; }
+main .metod p{ margin: 0 0 0.8em; color: var(--ink-soft); }
 
 .btn{
   display: inline-block;
@@ -322,7 +328,7 @@ footer a{ color: rgba(22,25,27,0.6); }
       <ul>
         <li><a href="index.html#about">About me</a></li>
         <li><a href="index.html#how-it-works">How it works</a></li>
-        <li><a href="cbt.html">What is CBT?</a></li>
+        <li><a href="cbt.html">My method</a></li>
         <li><a href="index.html#areas">What I can help with</a></li>
         <li><a href="index.html#contact">Contact</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -339,7 +345,7 @@ footer a{ color: rgba(22,25,27,0.6); }
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">Psychological treatment</p>
-    <h1>What is CBT?</h1>
+    <h1>My method</h1>
   </div>
 </section>
 
@@ -388,6 +394,27 @@ footer a{ color: rgba(22,25,27,0.6); }
     <p>By analysing situations in which you experience strong emotions, we can better understand how your behaviour, thoughts and feelings affect one another. From there, we can work on how you can change what you do in those situations.</p>
     <h3>Homework</h3>
     <p>Doing exercises and filling in record sheets between sessions is an important part of CBT. It helps you apply what you learn in everyday life and shows us what your situation looks like. Research shows that CBT with homework is considerably more effective than CBT without it.</p>
+
+    <h2>Methods I use alongside CBT</h2>
+    <p>Alongside the core method, I draw on parts of other approaches. ACT, MCT and DBT are often counted as part of CBT’s third wave, which puts the emphasis on how you relate to thoughts and feelings rather than on changing their content. Which approaches fit depends on your difficulties and on what works for you.</p>
+    <div class="metod-lista">
+      <div class="metod">
+        <h3>ACT, Acceptance and Commitment Therapy</h3>
+        <p>You practise letting difficult thoughts and feelings be there without being steered by them, and choose what to do based on what matters to you.</p>
+      </div>
+      <div class="metod">
+        <h3>MCT, Metacognitive Therapy</h3>
+        <p>Here we look at how you think about your thoughts, for example in worry and rumination. You learn how they are kept going and practise meeting them in a different way.</p>
+      </div>
+      <div class="metod">
+        <h3>DBT, Dialectical Behaviour Therapy</h3>
+        <p>Includes skills for handling intense emotions, urges and difficult relationships, with a balance between acceptance and change.</p>
+      </div>
+      <div class="metod">
+        <h3>MI, Motivational Interviewing</h3>
+        <p>A way of talking in which we explore your own reasons for change and any hesitation about it. MI is not part of the third wave but is often used together with CBT.</p>
+      </div>
+    </div>
 
     <div class="cta">
       <p>Would you like to book a free phone consultation, or do you have questions about what treatment could look like for you?</p>

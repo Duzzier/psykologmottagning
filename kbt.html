@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vad är KBT? — Ivan Wahlund</title>
+<title>Min metod — Ivan Wahlund</title>
 <meta name="description" content="En introduktion till kognitiv beteendeterapi (KBT) — vad metoden innebär och hur en behandling går till.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,6 +227,12 @@ main ul.links{
   column-gap: 32px;
 }
 main ul.links li{ padding: 8px 0; break-inside: avoid; }
+main .metod-lista{ border-top: 1px solid var(--line); margin: 1.2em 0 0; }
+main .metod:last-child{ border-bottom: none; }
+main .metod{ position: relative; padding: 18px 0 8px 20px; border-bottom: 1px solid var(--line); }
+main .metod::before{ content: ""; position: absolute; left: 0; top: 31px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+main .metod h3{ margin: 0 0 0.3em; font-size: 1.2rem; }
+main .metod p{ margin: 0 0 0.8em; color: var(--ink-soft); }
 
 .btn{
   display: inline-block;
@@ -322,7 +328,7 @@ footer a{ color: rgba(22,25,27,0.6); }
       <ul>
         <li><a href="index.html#om-mig">Om mig</a></li>
         <li><a href="index.html#arbetssatt">Så går det till</a></li>
-        <li><a href="kbt.html">Vad är KBT?</a></li>
+        <li><a href="kbt.html">Min metod</a></li>
         <li><a href="index.html#omraden">Vad jag kan hjälpa till med</a></li>
         <li><a href="index.html#kontakt">Kontakt</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -339,7 +345,7 @@ footer a{ color: rgba(22,25,27,0.6); }
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">Psykologisk behandling</p>
-    <h1>Vad är KBT?</h1>
+    <h1>Min metod</h1>
   </div>
 </section>
 
@@ -388,6 +394,27 @@ footer a{ color: rgba(22,25,27,0.6); }
     <p>Genom att analysera situationer där du upplever starka känslor kan vi bättre förstå hur dina beteenden, tankar och känslor påverkar varandra. Med detta som utgångspunkt kan vi jobba med hur du kan förändra dina beteenden i dessa situationer.</p>
     <h3>Hemuppgifter</h3>
     <p>Att göra övningar och fylla i registreringsformulär mellan besök är en viktig del av KBT. Det gör att du tillämpar det du lär dig i din vardag och ger information om hur din situation ser ut. Forskning visar att KBT med hemuppgifter ger betydligt bättre effekt än KBT utan hemuppgifter.</p>
+
+    <h2>Metoder jag använder utöver KBT</h2>
+    <p>Vid sidan av grundmetoden använder jag delar av andra metoder. ACT, MCT och DBT räknas ofta till KBT:s tredje våg, som lägger tonvikten på hur du förhåller dig till tankar och känslor snarare än på att ändra deras innehåll. Vilka metoder som passar beror på dina svårigheter och på vad som fungerar för dig.</p>
+    <div class="metod-lista">
+      <div class="metod">
+        <h3>ACT, Acceptance and Commitment Therapy</h3>
+        <p>Du övar på att låta svåra tankar och känslor finnas utan att styras av dem, och väljer handlingar utifrån vad som är viktigt för dig.</p>
+      </div>
+      <div class="metod">
+        <h3>MCT, Metacognitive Therapy</h3>
+        <p>Här tittar vi på hur du tänker kring dina tankar, till exempel vid oro och grubblande. Du lär dig hur de upprätthålls och övar på att möta dem på ett annat sätt.</p>
+      </div>
+      <div class="metod">
+        <h3>DBT, Dialectical Behavior Therapy</h3>
+        <p>Innehåller färdigheter för att hantera intensiva känslor, impulser och svåra relationer, med en balans mellan acceptans och förändring.</p>
+      </div>
+      <div class="metod">
+        <h3>MI, Motivational Interviewing</h3>
+        <p>Ett samtalssätt där vi utforskar dina egna skäl till förändring och tvekan inför den. MI hör inte till tredje vågen men används ofta tillsammans med KBT.</p>
+      </div>
+    </div>
 
     <div class="cta">
       <p>Vill du boka en kostnadsfri telefonkonsultation, eller har du frågor om hur behandlingen skulle se ut för dig?</p>
