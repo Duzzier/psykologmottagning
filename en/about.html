@@ -88,6 +88,11 @@ header.site .wrap{
   color: var(--dark-text);
   text-decoration: none;
 }
+  .brand{ display: inline-flex; align-items: center; gap: 12px; }
+  .brand-mark{ height: 34px; width: auto; flex-shrink: 0; }
+  .brand-mark .m{ fill: none; stroke: var(--olive); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-mark .w{ fill: none; stroke: var(--olive-deep); stroke-width: 1.6; stroke-linecap: round; }
+  .brand-mark .r{ fill: none; stroke: var(--olive); stroke-width: 2.5; stroke-linecap: round; }
 nav.primary ul{
   display: flex;
   gap: 26px;
@@ -233,20 +238,74 @@ footer a{ color: rgba(22,25,27,0.6); }
     .menu-btn{ margin-left: auto; }
     nav.primary ul{ justify-content: flex-start; }
   }
+
+/* Undersida: hero med fjordbild och scrim, samma bild som startsidan */
+.page-hero.photo{
+  position: relative;
+  overflow: hidden;
+  background: var(--olive-deep) url('../assets/images/fjord-morgon.jpg') center 55% / cover no-repeat;
+}
+.page-hero.photo::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--olive-deep) 88%, transparent) 0%, color-mix(in srgb, var(--olive-deep) 72%, transparent) 50%, color-mix(in srgb, var(--olive-deep) 30%, transparent) 100%);
+}
+.page-hero.photo .wrap{ position: relative; z-index: 1; }
+.page-hero.photo .kicker, .page-hero.photo h1{ color: var(--cream); }
+@media (max-width: 900px){
+  .page-hero.photo::after{ background: color-mix(in srgb, var(--olive-deep) 80%, transparent); }
+}
+
+/* Om mig: text till vänster, porträtt och fakta till höger */
+.om-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas: "text photo" "text facts";
+  grid-template-rows: auto 1fr;
+  column-gap: 64px;
+  align-items: start;
+}
+.om-text{ grid-area: text; max-width: var(--max); }
+.side-photo{
+  grid-area: photo;
+  margin: 0 0 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--cream-alt);
+}
+.side-photo img{ display: block; width: 100%; height: auto; }
+.side-facts{ grid-area: facts; }
+.side-facts h2{ font-size: 1.15rem; margin: 0 0 0.6em; }
+.side-facts dl{ margin: 0; border-top: 1px solid var(--line); }
+.side-facts dl > div{ padding: 12px 0; border-bottom: 1px solid var(--line); }
+.side-facts dt{ font-size: var(--fs-2xs); color: var(--ink-soft); margin: 0 0 2px; }
+.side-facts dd{ margin: 0; font-size: var(--fs-xs); }
+.om-text h2{ margin-top: 2em; padding-top: 1.5em; border-top: 1px solid var(--line); }
+.om-text h2:first-child{ margin-top: 0; padding-top: 0; border-top: none; }
+@media (max-width: 900px){
+  .om-grid{
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "text" "facts";
+    grid-template-rows: auto;
+  }
+  .side-photo{ max-width: 320px; margin-bottom: 36px; }
+  .side-facts{ margin-top: 44px; max-width: var(--max); }
+}
 </style>
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Ivan Wahlund</a>
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="8 12 84 70" aria-hidden="true" focusable="false"><path class="m" d="M 16 56 L 36 22 L 50 42 L 66 16 L 84 56"/><path class="w" d="M 10 56 H 90"/><path class="r" opacity=".7" d="M 10 64 H 90"/><path class="r" opacity=".52" d="M 19 71 H 81"/><path class="r" opacity=".34" d="M 28 78 H 72"/></svg>Ivan Wahlund</a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <label for="nav-toggle" class="menu-btn" aria-label="Open menu">Menu</label>
     <nav class="primary" aria-label="Main menu">
       <ul>
         <li><a href="index.html#about">About me</a></li>
         <li><a href="index.html#how-it-works">How it works</a></li>
-        <li><a href="cbt.html">My method</a></li>
         <li><a href="index.html#areas">What I can help with</a></li>
         <li><a href="index.html#contact">Contact</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -260,7 +319,7 @@ footer a{ color: rgba(22,25,27,0.6); }
   </div>
 </header>
 
-<section class="page-hero">
+<section class="page-hero photo">
   <div class="wrap">
     <p class="kicker">Introduction</p>
     <h1>About me</h1>
@@ -268,13 +327,16 @@ footer a{ color: rgba(22,25,27,0.6); }
 </section>
 
 <main>
-  <div class="wrap prose">
+  <div class="wrap">
+    <div class="om-grid">
+      <figure class="side-photo"><img src="../assets/images/ivan-om-mig.jpg" alt="Ivan Wahlund, licensed psychologist" width="724" height="1086" loading="eager"></figure>
+      <div class="om-text">
     <h2>Who am I?</h2>
     <p>I am a licensed psychologist with experience of psychological treatment in a range of settings. I have carried out therapy and assessments in primary care, adult psychiatry and child and adolescent psychiatry. I also have particular experience of providing therapy online, with good results. This means I have assessed and treated a wide range of psychological conditions of varying severity. That includes difficulties that do not correspond to a diagnosis, such as low self-esteem and performance anxiety. Alongside my clinical work, I have contributed to several research projects on online treatment for gambling addiction, mapping mental ill-health through network analysis, and parenting support for newly arrived parents of teenagers.</p>
 
     <h2>How I work</h2>
     <p>I have always been driven by providing research-based therapy that makes a real difference. That is why I choose the method with the strongest research support for your current situation. Most often this is a treatment within CBT, and I may also use interventions from other methods that I judge to suit you. Whatever the method, therapy starts from an assessment of your particular situation. Together we look at how different parts of your life affect one another, so that we can change the factors that matter most for your mental wellbeing. To make sure the therapy is actually helping you, we continuously evaluate your progress and how you experience our work together. We do this both through questionnaires that you fill in and during our sessions.</p>
-    <p class="section-link"><a href="cbt.html">Read more about what CBT involves</a></p>
+    <p class="section-link"><a href="cbt.html">Read more about my method</a></p>
 
     <h2>What is it like to have therapy with me?</h2>
     <p>We know that one of the most important factors for success in therapy is the working relationship between therapist and client. This means that the more safety and trust you feel in our contact, the better the outcome. I therefore put great emphasis on creating a warm atmosphere where you can feel safe talking about your situation and being honest during treatment. At the start, we build a shared understanding of your goals and of which methods we will use to reach them. We also agree on a framework and check what you would like the sessions to look like. My aim is for you to feel involved in every part of the therapy, both in which methods we use to reach your goals and in why we use those particular methods.</p>
@@ -282,6 +344,12 @@ footer a{ color: rgba(22,25,27,0.6); }
     <div class="cta">
       <p>Would you like to book a free phone consultation, or do you have questions about what treatment could look like for you?</p>
       <a class="btn" href="index.html#contact">Book an appointment</a>
+    </div>
+      </div>
+      <aside class="side-facts" aria-labelledby="fakta-rubrik">
+        <h2 id="fakta-rubrik">About me at a glance</h2>
+        <dl><div><dt>Title</dt><dd>Licensed psychologist</dd></div><div><dt>Education</dt><dd>Psychology programme, Karolinska Institutet</dd></div><div><dt>Has worked in</dt><dd>Primary care, specialist adult psychiatry, child and adolescent psychiatry (BUP) and disability support services (LSS)</dd></div></dl>
+      </aside>
     </div>
   </div>
 </main>

@@ -333,6 +333,11 @@
     text-decoration: none;
     letter-spacing: 0.005em;
   }
+  .brand{ display: inline-flex; align-items: center; gap: 12px; }
+  .brand-mark{ height: 34px; width: auto; flex-shrink: 0; }
+  .brand-mark .m{ fill: none; stroke: var(--olive); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-mark .w{ fill: none; stroke: var(--olive-deep); stroke-width: 1.6; stroke-linecap: round; }
+  .brand-mark .r{ fill: none; stroke: var(--olive); stroke-width: 2.5; stroke-linecap: round; }
   nav.primary ul{
     display: flex;
     gap: 26px;
@@ -816,14 +821,13 @@
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#">Ivan Wahlund</a>
+    <a class="brand" href="#"><svg class="brand-mark" viewBox="8 12 84 70" aria-hidden="true" focusable="false"><path class="m" d="M 16 56 L 36 22 L 50 42 L 66 16 L 84 56"/><path class="w" d="M 10 56 H 90"/><path class="r" opacity=".7" d="M 10 64 H 90"/><path class="r" opacity=".52" d="M 19 71 H 81"/><path class="r" opacity=".34" d="M 28 78 H 72"/></svg>Ivan Wahlund</a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <label for="nav-toggle" class="menu-btn" aria-label="Open menu">Menu</label>
     <nav class="primary" aria-label="Main menu">
       <ul>
         <li><a href="#about">About me</a></li>
         <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="cbt.html">My method</a></li>
         <li><a href="#areas">What I can help with</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -852,6 +856,7 @@
                  Kaddios inbäddade bokningswidget/skript när den är klar. -->
             <a class="btn" id="boka-tid-btn" href="#contact">Book a phone consultation</a>
             <a class="btn ghost" href="about.html">More about me</a>
+            <a class="btn ghost" href="cbt.html">My method</a>
           </div>
         </div>
         <div class="start-photo">
@@ -867,6 +872,7 @@
         <h2>About me</h2>
         <p>I am a licensed psychologist, trained on the psychology programme at Karolinska Institutet. I have worked in child and adolescent psychiatry (BUP) and in specialist adult psychiatry. Alongside my clinical work, I have also worked in disability support services (LSS) and in psychological research at Karolinska Institutet. The principles that have always guided my treatment are warmth, a clear sense of purpose and methods grounded in research. I firmly believe that therapy built on these elements can help anyone who wants to make a meaningful change.</p>
         <p>My therapeutic work does not follow a fixed template. It is tailored to your needs. I take into account the different things that affect how you feel, and together we draw up a map that helps explain your situation and can open the way to change.</p>
+        <p class="section-link"><a href="about.html">Read more about me</a></p>
       </div>
     </div>
   </section>
@@ -893,7 +899,7 @@
           <p>We stay in regular contact, usually weekly, though this can be adapted to your wishes and needs.</p>
         </li>
       </ol>
-      <p class="section-link"><a href="cbt.html">Read more about what CBT involves</a></p>
+      <p class="section-link"><a href="cbt.html">Read more about my method</a></p>
     </div>
   </section>
 

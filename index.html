@@ -332,7 +332,14 @@
     color: var(--ink);
     text-decoration: none;
     letter-spacing: 0.005em;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
   }
+  .brand-mark{ height: 34px; width: auto; flex-shrink: 0; }
+  .brand-mark .m{ fill: none; stroke: var(--olive); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-mark .w{ fill: none; stroke: var(--olive-deep); stroke-width: 1.6; stroke-linecap: round; }
+  .brand-mark .r{ fill: none; stroke: var(--olive); stroke-width: 2.5; stroke-linecap: round; }
   nav.primary ul{
     display: flex;
     gap: 26px;
@@ -816,14 +823,13 @@
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#">Ivan Wahlund</a>
+    <a class="brand" href="#"><svg class="brand-mark" viewBox="8 12 84 70" aria-hidden="true" focusable="false"><path class="m" d="M 16 56 L 36 22 L 50 42 L 66 16 L 84 56"/><path class="w" d="M 10 56 H 90"/><path class="r" opacity=".7" d="M 10 64 H 90"/><path class="r" opacity=".52" d="M 19 71 H 81"/><path class="r" opacity=".34" d="M 28 78 H 72"/></svg>Ivan Wahlund</a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <label for="nav-toggle" class="menu-btn" aria-label="Öppna meny">Meny</label>
     <nav class="primary" aria-label="Huvudmeny">
       <ul>
         <li><a href="#om-mig">Om mig</a></li>
         <li><a href="#arbetssatt">Så går det till</a></li>
-        <li><a href="kbt.html">Min metod</a></li>
         <li><a href="#omraden">Vad jag kan hjälpa till med</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -852,6 +858,7 @@
                  Kaddios inbäddade bokningswidget/skript när den är klar. -->
             <a class="btn" id="boka-tid-btn" href="#kontakt">Boka telefonkonsultation</a>
             <a class="btn ghost" href="om-mig.html">Mer om mig</a>
+            <a class="btn ghost" href="kbt.html">Min metod</a>
           </div>
         </div>
         <div class="start-photo">
@@ -867,6 +874,7 @@
         <h2>Om mig</h2>
         <p>Jag är legitimerad psykolog som har gått psykologprogrammet på Karolinska Institutet och jag har arbetat både på BUP och inom specialistpsykiatrin för vuxna. Utöver mitt kliniska arbete har jag även jobbat inom LSS och med psykologisk forskning på KI. De huvudprinciper som alltid har präglat mina psykologiska behandlingar är värme, målmedvetenhet och forskningsbaserade komponenter. Det är min bestämda uppfattning att terapi som innehåller dessa delar kan hjälpa alla som önskar uppnå meningsfull förändring.</p>
         <p>Mitt terapeutiska hantverk är inte fäst vid en specifik mall, utan skräddarsys efter ditt behov. Jag tar hänsyn till olika delar som påverkar ditt mående och tillsammans formulerar vi en karta som kan förklara din situation och kan bana väg för terapeutisk förändring.</p>
+        <p class="section-link"><a href="om-mig.html">Läs mer om mig</a></p>
       </div>
     </div>
   </section>
@@ -893,7 +901,7 @@
           <p>Vi har en kontinuerlig kontakt som oftast är veckovis men som också kan anpassas efter dina önskemål och behov.</p>
         </li>
       </ol>
-      <p class="section-link"><a href="kbt.html">Läs mer om vad KBT innebär</a></p>
+      <p class="section-link"><a href="kbt.html">Läs mer om min metod</a></p>
     </div>
   </section>
 

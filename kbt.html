@@ -88,6 +88,11 @@ header.site .wrap{
   color: var(--dark-text);
   text-decoration: none;
 }
+  .brand{ display: inline-flex; align-items: center; gap: 12px; }
+  .brand-mark{ height: 34px; width: auto; flex-shrink: 0; }
+  .brand-mark .m{ fill: none; stroke: var(--olive); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-mark .w{ fill: none; stroke: var(--olive-deep); stroke-width: 1.6; stroke-linecap: round; }
+  .brand-mark .r{ fill: none; stroke: var(--olive); stroke-width: 2.5; stroke-linecap: round; }
 nav.primary ul{
   display: flex;
   gap: 26px;
@@ -315,20 +320,63 @@ footer a{ color: rgba(22,25,27,0.6); }
     .menu-btn{ margin-left: auto; }
     nav.primary ul{ justify-content: flex-start; }
   }
+
+/* Undersida: hero med fjordbild och scrim, samma bild som startsidan */
+.page-hero.photo{
+  position: relative;
+  overflow: hidden;
+  background: var(--olive-deep) url('assets/images/fjord-morgon.jpg') center 55% / cover no-repeat;
+}
+.page-hero.photo::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--olive-deep) 88%, transparent) 0%, color-mix(in srgb, var(--olive-deep) 72%, transparent) 50%, color-mix(in srgb, var(--olive-deep) 30%, transparent) 100%);
+}
+.page-hero.photo .wrap{ position: relative; z-index: 1; }
+.page-hero.photo .kicker, .page-hero.photo h1{ color: var(--cream); }
+@media (max-width: 900px){
+  .page-hero.photo::after{ background: color-mix(in srgb, var(--olive-deep) 80%, transparent); }
+}
+
+/* Min metod: text och diagram sida vid sida, moment i två kolumner */
+main .wrap.prose > .wide{ max-width: none; }
+.metod-intro{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  column-gap: 64px;
+  align-items: start;
+}
+.metod-intro .text{ max-width: var(--max); }
+.metod-intro .kbt-diagram{ margin: 0; }
+.ingar{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+  margin-top: 0.8em;
+}
+.ingar .item{ border-top: 1px solid var(--line); padding: 4px 0 10px; }
+.ingar .item:nth-child(-n+2){ border-top: none; }
+.ingar .item h3{ margin: 0.9em 0 0.4em; }
+main .wrap.prose > h2{ max-width: none; margin-top: 2.2em; padding-top: 1.5em; border-top: 1px solid var(--line); }
+@media (max-width: 900px){
+  .metod-intro{ grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .metod-intro .kbt-diagram{ max-width: 420px; }
+  .ingar{ grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Ivan Wahlund</a>
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="8 12 84 70" aria-hidden="true" focusable="false"><path class="m" d="M 16 56 L 36 22 L 50 42 L 66 16 L 84 56"/><path class="w" d="M 10 56 H 90"/><path class="r" opacity=".7" d="M 10 64 H 90"/><path class="r" opacity=".52" d="M 19 71 H 81"/><path class="r" opacity=".34" d="M 28 78 H 72"/></svg>Ivan Wahlund</a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <label for="nav-toggle" class="menu-btn" aria-label="Öppna meny">Meny</label>
     <nav class="primary" aria-label="Huvudmeny">
       <ul>
         <li><a href="index.html#om-mig">Om mig</a></li>
         <li><a href="index.html#arbetssatt">Så går det till</a></li>
-        <li><a href="kbt.html">Min metod</a></li>
         <li><a href="index.html#omraden">Vad jag kan hjälpa till med</a></li>
         <li><a href="index.html#kontakt">Kontakt</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -342,7 +390,7 @@ footer a{ color: rgba(22,25,27,0.6); }
   </div>
 </header>
 
-<section class="page-hero">
+<section class="page-hero photo">
   <div class="wrap">
     <p class="kicker">Psykologisk behandling</p>
     <h1>Min metod</h1>
@@ -351,12 +399,14 @@ footer a{ color: rgba(22,25,27,0.6); }
 
 <main>
   <div class="wrap prose">
+    <div class="metod-intro wide">
+      <div class="text">
     <p>KBT står för kognitiv beteendeterapi och bygger på grundprincipen att vi inte kan påverka våra känslor direkt, utan att vi måste förändra våra beteenden för att åstadkomma psykologisk förändring.</p>
 
 
     <p>Metoden utvecklades på 1970-talet för att behandla depression och har idag vidareutvecklats till att behandla en rad olika problemområden. KBT är den mest beforskade psykologiska behandlingsformen, och har bäst forskningsstöd för de flesta psykologiska tillstånden.</p>
     <p>KBT fungerar idag som ett paraplybegrepp som rymmer flera terapiformer. Man brukar tala om "tredje vågens KBT", som innehåller modernare inriktningar såsom Acceptance and Commitment Therapy (ACT), dialektisk beteendeterapi (DBT) och schematerapi. Jämfört med traditionell KBT betonar dessa terapiformer i högre utsträckning hur man förhåller sig till sina tankar, snarare än att försöka förändra dem.</p>
-
+      </div>
     <figure class="kbt-diagram">
       <svg viewBox="0 0 500 420" role="img" aria-labelledby="kbtDiagramTitle" xmlns="http://www.w3.org/2000/svg">
         <title id="kbtDiagramTitle">Tankar, känslor och beteenden påverkar varandra</title>
@@ -380,20 +430,35 @@ footer a{ color: rgba(22,25,27,0.6); }
       </svg>
       <figcaption>Inom KBT ses tankar, känslor och beteenden som ömsesidigt sammankopplade. En förändring i det ena påverkar ofta de andra.</figcaption>
     </figure>
+    </div>
 
     <h2>I KBT ingår alltid:</h2>
-    <h3>Psykoedukation</h3>
-    <p>I början av din terapi går vi alltid igenom hur man kan förstå dina svårigheter. Genom att få bättre förståelse för vad som vidmakthåller din problematik kommer det att bli lättare att nå förändring.</p>
-    <h3>SMARTA-mål</h3>
-    <p>Vi formulerar mål för behandlingen som är specifika, mätbara, accepterade, realistiska och tidsbundna. Tydliga mål gör det möjligt att följa upp om behandlingen faktiskt för dig framåt, och fungerar även motiverande genom hela processen.</p>
-    <h3>Veckovisa besök</h3>
-    <p>Vi ses vanligtvis en gång i veckan. Att ha en regelbundenhet i kontakten underlättar förändringsprocessen.</p>
-    <h3>Skattningsformulär</h3>
-    <p>Med jämna mellanrum fyller du i korta formulär som mäter hur du mår. De ger ett konkret sätt att följa förändring över tid, som komplement till det vi pratar om i samtalen.</p>
-    <h3>Situationsanalyser</h3>
-    <p>Genom att analysera situationer där du upplever starka känslor kan vi bättre förstå hur dina beteenden, tankar och känslor påverkar varandra. Med detta som utgångspunkt kan vi jobba med hur du kan förändra dina beteenden i dessa situationer.</p>
-    <h3>Hemuppgifter</h3>
-    <p>Att göra övningar och fylla i registreringsformulär mellan besök är en viktig del av KBT. Det gör att du tillämpar det du lär dig i din vardag och ger information om hur din situation ser ut. Forskning visar att KBT med hemuppgifter ger betydligt bättre effekt än KBT utan hemuppgifter.</p>
+    <div class="ingar wide">
+      <div class="item">
+        <h3>Psykoedukation</h3>
+        <p>I början av din terapi går vi alltid igenom hur man kan förstå dina svårigheter. Genom att få bättre förståelse för vad som vidmakthåller din problematik kommer det att bli lättare att nå förändring.</p>
+      </div>
+      <div class="item">
+        <h3>SMARTA-mål</h3>
+        <p>Vi formulerar mål för behandlingen som är specifika, mätbara, accepterade, realistiska och tidsbundna. Tydliga mål gör det möjligt att följa upp om behandlingen faktiskt för dig framåt, och fungerar även motiverande genom hela processen.</p>
+      </div>
+      <div class="item">
+        <h3>Veckovisa besök</h3>
+        <p>Vi ses vanligtvis en gång i veckan. Att ha en regelbundenhet i kontakten underlättar förändringsprocessen.</p>
+      </div>
+      <div class="item">
+        <h3>Skattningsformulär</h3>
+        <p>Med jämna mellanrum fyller du i korta formulär som mäter hur du mår. De ger ett konkret sätt att följa förändring över tid, som komplement till det vi pratar om i samtalen.</p>
+      </div>
+      <div class="item">
+        <h3>Situationsanalyser</h3>
+        <p>Genom att analysera situationer där du upplever starka känslor kan vi bättre förstå hur dina beteenden, tankar och känslor påverkar varandra. Med detta som utgångspunkt kan vi jobba med hur du kan förändra dina beteenden i dessa situationer.</p>
+      </div>
+      <div class="item">
+        <h3>Hemuppgifter</h3>
+        <p>Att göra övningar och fylla i registreringsformulär mellan besök är en viktig del av KBT. Det gör att du tillämpar det du lär dig i din vardag och ger information om hur din situation ser ut. Forskning visar att KBT med hemuppgifter ger betydligt bättre effekt än KBT utan hemuppgifter.</p>
+      </div>
+    </div>
 
     <h2>Metoder jag använder utöver KBT</h2>
     <p>Vid sidan av grundmetoden använder jag delar av andra metoder. ACT, MCT och DBT räknas ofta till KBT:s tredje våg, som lägger tonvikten på hur du förhåller dig till tankar och känslor snarare än på att ändra deras innehåll. Vilka metoder som passar beror på dina svårigheter och på vad som fungerar för dig.</p>

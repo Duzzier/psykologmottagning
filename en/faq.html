@@ -88,6 +88,11 @@ header.site .wrap{
   color: var(--dark-text);
   text-decoration: none;
 }
+  .brand{ display: inline-flex; align-items: center; gap: 12px; }
+  .brand-mark{ height: 34px; width: auto; flex-shrink: 0; }
+  .brand-mark .m{ fill: none; stroke: var(--olive); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-mark .w{ fill: none; stroke: var(--olive-deep); stroke-width: 1.6; stroke-linecap: round; }
+  .brand-mark .r{ fill: none; stroke: var(--olive); stroke-width: 2.5; stroke-linecap: round; }
 nav.primary ul{
   display: flex;
   gap: 26px;
@@ -308,14 +313,13 @@ footer a{ color: rgba(22,25,27,0.6); }
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Ivan Wahlund</a>
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="8 12 84 70" aria-hidden="true" focusable="false"><path class="m" d="M 16 56 L 36 22 L 50 42 L 66 16 L 84 56"/><path class="w" d="M 10 56 H 90"/><path class="r" opacity=".7" d="M 10 64 H 90"/><path class="r" opacity=".52" d="M 19 71 H 81"/><path class="r" opacity=".34" d="M 28 78 H 72"/></svg>Ivan Wahlund</a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <label for="nav-toggle" class="menu-btn" aria-label="Open menu">Menu</label>
     <nav class="primary" aria-label="Main menu">
       <ul>
         <li><a href="index.html#about">About me</a></li>
         <li><a href="index.html#how-it-works">How it works</a></li>
-        <li><a href="cbt.html">My method</a></li>
         <li><a href="index.html#areas">What I can help with</a></li>
         <li><a href="index.html#contact">Contact</a></li>
         <li><a href="faq.html">FAQ</a></li>

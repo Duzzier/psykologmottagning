@@ -88,6 +88,11 @@ header.site .wrap{
   color: var(--dark-text);
   text-decoration: none;
 }
+  .brand{ display: inline-flex; align-items: center; gap: 12px; }
+  .brand-mark{ height: 34px; width: auto; flex-shrink: 0; }
+  .brand-mark .m{ fill: none; stroke: var(--olive); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-mark .w{ fill: none; stroke: var(--olive-deep); stroke-width: 1.6; stroke-linecap: round; }
+  .brand-mark .r{ fill: none; stroke: var(--olive); stroke-width: 2.5; stroke-linecap: round; }
 nav.primary ul{
   display: flex;
   gap: 26px;
@@ -315,20 +320,63 @@ footer a{ color: rgba(22,25,27,0.6); }
     .menu-btn{ margin-left: auto; }
     nav.primary ul{ justify-content: flex-start; }
   }
+
+/* Undersida: hero med fjordbild och scrim, samma bild som startsidan */
+.page-hero.photo{
+  position: relative;
+  overflow: hidden;
+  background: var(--olive-deep) url('../assets/images/fjord-morgon.jpg') center 55% / cover no-repeat;
+}
+.page-hero.photo::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--olive-deep) 88%, transparent) 0%, color-mix(in srgb, var(--olive-deep) 72%, transparent) 50%, color-mix(in srgb, var(--olive-deep) 30%, transparent) 100%);
+}
+.page-hero.photo .wrap{ position: relative; z-index: 1; }
+.page-hero.photo .kicker, .page-hero.photo h1{ color: var(--cream); }
+@media (max-width: 900px){
+  .page-hero.photo::after{ background: color-mix(in srgb, var(--olive-deep) 80%, transparent); }
+}
+
+/* Min metod: text och diagram sida vid sida, moment i två kolumner */
+main .wrap.prose > .wide{ max-width: none; }
+.metod-intro{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  column-gap: 64px;
+  align-items: start;
+}
+.metod-intro .text{ max-width: var(--max); }
+.metod-intro .kbt-diagram{ margin: 0; }
+.ingar{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+  margin-top: 0.8em;
+}
+.ingar .item{ border-top: 1px solid var(--line); padding: 4px 0 10px; }
+.ingar .item:nth-child(-n+2){ border-top: none; }
+.ingar .item h3{ margin: 0.9em 0 0.4em; }
+main .wrap.prose > h2{ max-width: none; margin-top: 2.2em; padding-top: 1.5em; border-top: 1px solid var(--line); }
+@media (max-width: 900px){
+  .metod-intro{ grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .metod-intro .kbt-diagram{ max-width: 420px; }
+  .ingar{ grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Ivan Wahlund</a>
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="8 12 84 70" aria-hidden="true" focusable="false"><path class="m" d="M 16 56 L 36 22 L 50 42 L 66 16 L 84 56"/><path class="w" d="M 10 56 H 90"/><path class="r" opacity=".7" d="M 10 64 H 90"/><path class="r" opacity=".52" d="M 19 71 H 81"/><path class="r" opacity=".34" d="M 28 78 H 72"/></svg>Ivan Wahlund</a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <label for="nav-toggle" class="menu-btn" aria-label="Open menu">Menu</label>
     <nav class="primary" aria-label="Main menu">
       <ul>
         <li><a href="index.html#about">About me</a></li>
         <li><a href="index.html#how-it-works">How it works</a></li>
-        <li><a href="cbt.html">My method</a></li>
         <li><a href="index.html#areas">What I can help with</a></li>
         <li><a href="index.html#contact">Contact</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -342,7 +390,7 @@ footer a{ color: rgba(22,25,27,0.6); }
   </div>
 </header>
 
-<section class="page-hero">
+<section class="page-hero photo">
   <div class="wrap">
     <p class="kicker">Psychological treatment</p>
     <h1>My method</h1>
@@ -351,12 +399,14 @@ footer a{ color: rgba(22,25,27,0.6); }
 
 <main>
   <div class="wrap prose">
+    <div class="metod-intro wide">
+      <div class="text">
     <p>CBT stands for cognitive behavioural therapy. It rests on the basic principle that we cannot influence our feelings directly. To bring about psychological change, we need to change what we do.</p>
 
 
     <p>The method was developed in the 1970s to treat depression and has since been extended to treat a wide range of problems. CBT is the most researched form of psychological treatment and has the strongest research support for most psychological conditions.</p>
     <p>Today CBT is an umbrella term that covers several forms of therapy. People often speak of “third-wave CBT”, which includes more recent approaches such as Acceptance and Commitment Therapy (ACT), dialectical behaviour therapy (DBT) and schema therapy. Compared with traditional CBT, these approaches put more emphasis on how you relate to your thoughts, rather than on trying to change them.</p>
-
+      </div>
     <figure class="kbt-diagram">
       <svg viewBox="0 0 500 420" role="img" aria-labelledby="kbtDiagramTitle" xmlns="http://www.w3.org/2000/svg">
         <title id="kbtDiagramTitle">Thoughts, feelings and behaviour affect one another</title>
@@ -380,20 +430,35 @@ footer a{ color: rgba(22,25,27,0.6); }
       </svg>
       <figcaption>In CBT, thoughts, feelings and behaviour are seen as interconnected. A change in one often affects the others.</figcaption>
     </figure>
+    </div>
 
     <h2>CBT always includes:</h2>
-    <h3>Psychoeducation</h3>
-    <p>At the start of therapy we always go through how your difficulties can be understood. A better understanding of what keeps your problems going makes change easier to achieve.</p>
-    <h3>SMART goals</h3>
-    <p>We set goals for the treatment that are specific, measurable, agreed, realistic and time-bound. Clear goals make it possible to check whether the treatment is actually moving you forward, and they help keep you motivated throughout the process.</p>
-    <h3>Weekly sessions</h3>
-    <p>We usually meet once a week. Regular contact makes the process of change easier.</p>
-    <h3>Questionnaires</h3>
-    <p>At regular intervals you fill in short questionnaires that measure how you are feeling. They give a concrete way of following change over time, alongside what we talk about in sessions.</p>
-    <h3>Analysing situations</h3>
-    <p>By analysing situations in which you experience strong emotions, we can better understand how your behaviour, thoughts and feelings affect one another. From there, we can work on how you can change what you do in those situations.</p>
-    <h3>Homework</h3>
-    <p>Doing exercises and filling in record sheets between sessions is an important part of CBT. It helps you apply what you learn in everyday life and shows us what your situation looks like. Research shows that CBT with homework is considerably more effective than CBT without it.</p>
+    <div class="ingar wide">
+      <div class="item">
+        <h3>Psychoeducation</h3>
+        <p>At the start of therapy we always go through how your difficulties can be understood. A better understanding of what keeps your problems going makes change easier to achieve.</p>
+      </div>
+      <div class="item">
+        <h3>SMART goals</h3>
+        <p>We set goals for the treatment that are specific, measurable, agreed, realistic and time-bound. Clear goals make it possible to check whether the treatment is actually moving you forward, and they help keep you motivated throughout the process.</p>
+      </div>
+      <div class="item">
+        <h3>Weekly sessions</h3>
+        <p>We usually meet once a week. Regular contact makes the process of change easier.</p>
+      </div>
+      <div class="item">
+        <h3>Questionnaires</h3>
+        <p>At regular intervals you fill in short questionnaires that measure how you are feeling. They give a concrete way of following change over time, alongside what we talk about in sessions.</p>
+      </div>
+      <div class="item">
+        <h3>Analysing situations</h3>
+        <p>By analysing situations in which you experience strong emotions, we can better understand how your behaviour, thoughts and feelings affect one another. From there, we can work on how you can change what you do in those situations.</p>
+      </div>
+      <div class="item">
+        <h3>Homework</h3>
+        <p>Doing exercises and filling in record sheets between sessions is an important part of CBT. It helps you apply what you learn in everyday life and shows us what your situation looks like. Research shows that CBT with homework is considerably more effective than CBT without it.</p>
+      </div>
+    </div>
 
     <h2>Methods I use alongside CBT</h2>
     <p>Alongside the core method, I draw on parts of other approaches. ACT, MCT and DBT are often counted as part of CBT’s third wave, which puts the emphasis on how you relate to thoughts and feelings rather than on changing their content. Which approaches fit depends on your difficulties and on what works for you.</p>

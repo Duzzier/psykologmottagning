@@ -88,6 +88,11 @@ header.site .wrap{
   color: var(--dark-text);
   text-decoration: none;
 }
+  .brand{ display: inline-flex; align-items: center; gap: 12px; }
+  .brand-mark{ height: 34px; width: auto; flex-shrink: 0; }
+  .brand-mark .m{ fill: none; stroke: var(--olive); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-mark .w{ fill: none; stroke: var(--olive-deep); stroke-width: 1.6; stroke-linecap: round; }
+  .brand-mark .r{ fill: none; stroke: var(--olive); stroke-width: 2.5; stroke-linecap: round; }
 nav.primary ul{
   display: flex;
   gap: 26px;
@@ -233,20 +238,74 @@ footer a{ color: rgba(22,25,27,0.6); }
     .menu-btn{ margin-left: auto; }
     nav.primary ul{ justify-content: flex-start; }
   }
+
+/* Undersida: hero med fjordbild och scrim, samma bild som startsidan */
+.page-hero.photo{
+  position: relative;
+  overflow: hidden;
+  background: var(--olive-deep) url('assets/images/fjord-morgon.jpg') center 55% / cover no-repeat;
+}
+.page-hero.photo::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--olive-deep) 88%, transparent) 0%, color-mix(in srgb, var(--olive-deep) 72%, transparent) 50%, color-mix(in srgb, var(--olive-deep) 30%, transparent) 100%);
+}
+.page-hero.photo .wrap{ position: relative; z-index: 1; }
+.page-hero.photo .kicker, .page-hero.photo h1{ color: var(--cream); }
+@media (max-width: 900px){
+  .page-hero.photo::after{ background: color-mix(in srgb, var(--olive-deep) 80%, transparent); }
+}
+
+/* Om mig: text till vänster, porträtt och fakta till höger */
+.om-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas: "text photo" "text facts";
+  grid-template-rows: auto 1fr;
+  column-gap: 64px;
+  align-items: start;
+}
+.om-text{ grid-area: text; max-width: var(--max); }
+.side-photo{
+  grid-area: photo;
+  margin: 0 0 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--cream-alt);
+}
+.side-photo img{ display: block; width: 100%; height: auto; }
+.side-facts{ grid-area: facts; }
+.side-facts h2{ font-size: 1.15rem; margin: 0 0 0.6em; }
+.side-facts dl{ margin: 0; border-top: 1px solid var(--line); }
+.side-facts dl > div{ padding: 12px 0; border-bottom: 1px solid var(--line); }
+.side-facts dt{ font-size: var(--fs-2xs); color: var(--ink-soft); margin: 0 0 2px; }
+.side-facts dd{ margin: 0; font-size: var(--fs-xs); }
+.om-text h2{ margin-top: 2em; padding-top: 1.5em; border-top: 1px solid var(--line); }
+.om-text h2:first-child{ margin-top: 0; padding-top: 0; border-top: none; }
+@media (max-width: 900px){
+  .om-grid{
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "text" "facts";
+    grid-template-rows: auto;
+  }
+  .side-photo{ max-width: 320px; margin-bottom: 36px; }
+  .side-facts{ margin-top: 44px; max-width: var(--max); }
+}
 </style>
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Ivan Wahlund</a>
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="8 12 84 70" aria-hidden="true" focusable="false"><path class="m" d="M 16 56 L 36 22 L 50 42 L 66 16 L 84 56"/><path class="w" d="M 10 56 H 90"/><path class="r" opacity=".7" d="M 10 64 H 90"/><path class="r" opacity=".52" d="M 19 71 H 81"/><path class="r" opacity=".34" d="M 28 78 H 72"/></svg>Ivan Wahlund</a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle">
     <label for="nav-toggle" class="menu-btn" aria-label="Öppna meny">Meny</label>
     <nav class="primary" aria-label="Huvudmeny">
       <ul>
         <li><a href="index.html#om-mig">Om mig</a></li>
         <li><a href="index.html#arbetssatt">Så går det till</a></li>
-        <li><a href="kbt.html">Min metod</a></li>
         <li><a href="index.html#omraden">Vad jag kan hjälpa till med</a></li>
         <li><a href="index.html#kontakt">Kontakt</a></li>
         <li><a href="faq.html">FAQ</a></li>
@@ -260,7 +319,7 @@ footer a{ color: rgba(22,25,27,0.6); }
   </div>
 </header>
 
-<section class="page-hero">
+<section class="page-hero photo">
   <div class="wrap">
     <p class="kicker">Presentation</p>
     <h1>Om mig</h1>
@@ -268,13 +327,16 @@ footer a{ color: rgba(22,25,27,0.6); }
 </section>
 
 <main>
-  <div class="wrap prose">
+  <div class="wrap">
+    <div class="om-grid">
+      <figure class="side-photo"><img src="assets/images/ivan-om-mig.jpg" alt="Ivan Wahlund, legitimerad psykolog" width="724" height="1086" loading="eager"></figure>
+      <div class="om-text">
     <h2>Vem är jag?</h2>
     <p>Jag är legitimerad psykolog med erfarenhet av psykologisk behandling i ett flertal sammanhang. Bland annat har jag genomfört terapi och utredningar inom primärvård, psykiatri och barn- och ungdomspsykiatri. Därtill är jag särskilt van vid att ge digital terapi med goda resultat. Det innebär att jag har utrett och behandlat en stor bredd av psykologiska tillstånd av varierande svårighetsgrad. Det gäller även problemområden som inte motsvarar en diagnos, såsom låg självkänsla och prestationsångest. Utöver min kliniska erfarenhet har jag bidragit till ett antal olika forskningsprojekt om digital behandling av spelberoende, kartläggning av psykisk ohälsa via nätverksanalys samt föräldrastöd för nyanlända föräldrar till tonåringar.</p>
 
     <h2>Hur jag arbetar</h2>
     <p>Jag har alltid drivits av att ge forskningsbaserad terapi som gör skillnad på riktigt. Därför väljer jag den metod som har bäst forskningsstöd för din aktuella situation. Oftast är det en behandling som ingår i KBT, och det kan även förekomma att jag tillämpar interventioner från andra metoder som jag bedömer passar just dig. Oavsett metod kommer terapin att utgå från en kartläggning av just din situation. Där undersöker vi hur olika delar av ditt liv påverkar varandra, i syfte att kunna förändra de faktorer som är mest betydelsefulla för ditt psykiska mående. För att säkerställa att terapin faktiskt hjälper dig kommer vi kontinuerligt att utvärdera dina framsteg och hur du upplever vår kontakt. Det gör vi både genom skattningsformulär som du får fylla i och under våra sessioner.</p>
-    <p class="section-link"><a href="kbt.html">Läs mer om vad KBT innebär</a></p>
+    <p class="section-link"><a href="kbt.html">Läs mer om min metod</a></p>
 
     <h2>Hur är det att gå i terapi hos mig?</h2>
     <p>Vi vet att en av de viktigaste framgångsfaktorerna inom terapi är samarbetsrelationen mellan terapeut och klient. Det innebär att ju mer trygghet och tillit du känner i vår kontakt, desto bättre blir resultatet. Därför lägger jag stor vikt vid att skapa ett varmt samtalsklimat där du kan känna dig trygg att berätta om din situation och vara ärlig under behandlingen. I början av kontakten skapar vi en gemensam förståelse för dina mål och för vilka metoder vi ska använda för att nå dit. Vi kommer också överens om ramar och stämmer av dina önskemål för hur samtalen ska vara utformade. Mitt mål är att du ska känna dig involverad i alla delar av terapin, både i vilka metoder vi ska använda för att nå målen och i varför vi ska använda just de metoderna.</p>
@@ -282,6 +344,12 @@ footer a{ color: rgba(22,25,27,0.6); }
     <div class="cta">
       <p>Vill du boka en kostnadsfri telefonkonsultation, eller har du frågor om hur behandlingen skulle se ut för dig?</p>
       <a class="btn" href="index.html#kontakt">Boka tid</a>
+    </div>
+      </div>
+      <aside class="side-facts" aria-labelledby="fakta-rubrik">
+        <h2 id="fakta-rubrik">Kort om mig</h2>
+        <dl><div><dt>Titel</dt><dd>Legitimerad psykolog</dd></div><div><dt>Utbildning</dt><dd>Psykologprogrammet, Karolinska Institutet</dd></div><div><dt>Har arbetat inom</dt><dd>Primärvård, specialistpsykiatri för vuxna, barn- och ungdomspsykiatri (BUP) och LSS</dd></div></dl>
+      </aside>
     </div>
   </div>
 </main>
