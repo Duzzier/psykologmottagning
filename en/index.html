@@ -120,12 +120,12 @@
     align-items: center;
   }
   .start-kicker{
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-family: 'EB Garamond', Garamond, Georgia, serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    font-weight: 400;
     color: var(--cream);
-    margin: 0 0 22px;
+    margin: 0 0 14px;
   }
   .start-text h1{
     font-size: clamp(3rem, 5.6vw, 5.4rem);
@@ -140,6 +140,9 @@
   .start-hero .btn:hover{ background: var(--cream-alt); border-color: var(--cream-alt); }
   .start-hero .btn.ghost{ background: transparent; color: var(--cream); border-color: rgba(255, 255, 255, 0.6); }
   .start-hero .btn.ghost:hover{ border-color: var(--cream); background: transparent; }
+  .start-hero .btn-row{ display: grid; grid-template-columns: 1fr 1fr; max-width: 460px; }
+  .start-hero .btn-row .btn{ text-align: center; }
+  .start-hero .btn-row .btn:first-of-type{ grid-column: 1 / -1; }
   .start-photo{
     aspect-ratio: 4 / 5;
     width: 100%;
@@ -851,7 +854,7 @@
     <div class="wrap">
       <div class="start-grid">
         <div class="start-text">
-          <p class="start-kicker">Licensed psychologist · Psychotherapy online</p>
+          <p class="start-kicker">Therapy online with a licensed psychologist</p>
           <h1>Real <em>change</em></h1>
           <div class="btn-row">
             <!-- KADDIO-INTEGRATION: byt href nedan mot din bokningslänk från Kaddio,
