@@ -121,7 +121,9 @@
   }
   .start-kicker{
     font-family: 'EB Garamond', Garamond, Georgia, serif;
-    font-size: 1.35rem;
+    font-size: clamp(1.35rem, calc(1.35rem + (100vw - 1000px) * 0.04), 2.2rem);
+    line-height: 1.25;
+    text-wrap: balance;
     font-style: italic;
     font-weight: 400;
     color: var(--cream);
